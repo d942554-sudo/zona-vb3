@@ -90,12 +90,19 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 .toast button{border-color:var(--bg);color:var(--bg);min-height:34px}
 .near{display:flex;gap:10px;align-items:center;border:1px solid var(--grn);border-radius:16px;padding:8px 8px 8px 14px;margin:0 0 10px}
 .near span{flex:1;font-size:14px}
+#app.fs .mapw{position:fixed;inset:0;margin:0;border-radius:0;z-index:5}
+#app.fs header,#app.fs .sheet,#app.fs nav{visibility:hidden}
+#app.fs .ctl{top:calc(12px + env(safe-area-inset-top))}#app.fs .gpsb{top:calc(12px + env(safe-area-inset-top))}
+.fsb{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center;background:#f4eee3;border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 10px 24px -10px rgb(90 70 40/.5)}
+#app.fs .fsb:not(:empty){display:flex}
+.fsb span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsb small{color:var(--mut)}
+.fsb button{min-height:40px;padding:0 14px}
 </style></head><body>
 <div id="app">
 <header><h1>Zona VB3</h1><span id="sync" class="sync">A carregar…</span></header>
 <div class="mapw" id="mw"><canvas id="cv"></canvas><svg id="m" role="img" aria-label="Mapa da zona VB3"></svg>
-<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button><button id="v3" class="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
-<div class="gpsb" id="gpsb" hidden></div><div class="load" id="load">A carregar o mapa…</div></div>
+<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button><button id="fsc" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button><button id="v3" class="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
+<div class="gpsb" id="gpsb" hidden></div><div class="fsb" id="fsb"></div><div class="load" id="load">A carregar o mapa…</div></div>
 <section class="sheet" id="sheet" aria-live="polite"><div id="nr"></div><div id="sb" hidden><input id="q" type="search" placeholder="Procurar" aria-label="Procurar"></div><div id="sh"></div></section>
 <nav id="nav">
 <button data-tab="home" aria-current="true" aria-label="Resumo"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>Resumo</button>
@@ -215,6 +222,15 @@ function setVB(){if(!vb)return;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.
 const zoom=(f,cx_,cy_)=>{cx_??=vb.x+vb.w/2;cy_??=vb.y+vb.h/2;const w=Math.min(B.w*2.2,Math.max(70,vb.w*f)),k=w/vb.w;vb={x:cx_-(cx_-vb.x)*k,y:cy_-(cy_-vb.y)*k,w,h:vb.h*k};setVB()};
 const v3b=()=>{const b=$('v3');b.textContent=V3?'2D':'3D';b.setAttribute('aria-label',V3?'Ver de cima (2D)':'Ver em 3D')};v3b();
 $('v3').onclick=()=>{V3=!V3;try{localStorage.setItem('vb3-vista',V3?'3d':'2d')}catch(e){}v3b();sched()};
+function fsBar(){const f=$('fsb');if(!f||!Z.length)return;const n=me?nearDoor():null;
+ if(n){f.innerHTML=`<span>Estás junto a <b>${E(ab(Z[n[0]]))}, ${E(n[1])}</b></span><button class="pri" data-fo="${n[0]}" data-fn="${E(n[1])}">Abrir</button>`;return}
+ if(sel!=null){const c=cnt(sel);f.innerHTML=`<span><b>${E(ab(Z[sel]))}</b> <small>· ${c.vis+c.nao} de ${c.n} feitas</small></span><button class="pri" id="fsl">Lista</button>`;return}
+ f.innerHTML=''}
+const setFs=on=>{$('app').classList.toggle('fs',on);$('fsc').setAttribute('aria-pressed',on);$('fsc').textContent=on?'✕':'⛶';$('fsc').setAttribute('aria-label',on?'Sair do ecrã inteiro':'Mapa em ecrã inteiro');
+ try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}catch(e){}fsBar()};
+$('fsc').onclick=()=>setFs(!$('app').classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('app').classList.contains('fs'))setFs(false)});
+$('fsb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id=='fsl'){setFs(false);return}if(t.dataset.fo!=null){const i=+t.dataset.fo;fly(i,t.dataset.fn);openDoor(i,t.dataset.fn)}});
 $('zi').onclick=()=>vb&&zoom(.6);$('zo').onclick=()=>vb&&zoom(1/.6);$('zf').onclick=()=>{if(B){vb={...B};setVB()}};
 svg.addEventListener('wheel',e=>{if(!vb)return;e.preventDefault();const[x,y]=toS(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
 const pt=new Map();let last=null,mv=0,pin=0,dt=null;
@@ -248,7 +264,7 @@ function fly(i,n){const P=[];for(const d of DOORS[i].filter(d=>n==null||eq(d.n,n
  const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),{b}=geo(),asp=b.height/b.width||1;let w=Math.max(n==null?220:170,(Math.max(...X)-Math.min(...X))*1.5,(Math.max(...Y)-Math.min(...Y))*1.5/asp),h=w*asp;
  vb={x:(Math.max(...X)+Math.min(...X))/2-w/2,y:(Math.max(...Y)+Math.min(...Y))/2-h/2-h*.06,w,h};setVB()}
 function pick(i,f){sel=i;door=null;hil();if(f)fly(i);render();$('sheet').scrollTop=0}
-function openDoor(i,n){if(sel!=i){sel=i;hil()}const s=SL[i].filter(s=>eq(s.num,n));if(s.length==1){door=null;render();openSlot(s[0])}else{door=n;render();$('sheet').scrollTop=0}}
+function openDoor(i,n){if(sel!=i){sel=i;hil()}const s=SL[i].filter(s=>eq(s.num,n));if(s.length==1){door=null;render();openSlot(s[0])}else{door=n;if($('app').classList.contains('fs'))setFs(false);render();$('sheet').scrollTop=0}}
 /* painel */
 const dot=k=>k=='por'?'<i class="dot no"></i>':`<i class="dot" style="--c:${SM[k][2]}"></i>`;
 const stl=s=>`<span class="r">${dot(sk(s))}${SM[sk(s)][1]}${s.h&&s.h.d?' · '+E(fd(s.h.d)):''}</span>`;
@@ -282,7 +298,7 @@ function vDoor(){const r=Z[sel],ss=SL[sel].filter(s=>eq(s.num,door));VS=ss.slice
  return `<button class="back" id="bk2">← ${E(ab(r))}</button>`+route(E(ab(r)),'Nº '+E(door))+kv('Frações',ss.length)+kv('Feitas',`${d} de ${ss.length}`)+
  `<div class="acts"><button class="pri" id="addf">+ Fração</button><button id="nav2">Navegar ↗</button></div>`+
  ss.map((s,j)=>`<button class="row" data-s="${j}"><span class="n">${E(s.frac||'—')}</span><span class="t">${who(s)}</span>${stl(s)}</button>`).join('')}
-function render(){if(!Z.length)return;SL=Z.map((r,i)=>slots(i));marks();
+function render(){if(!Z.length)return;SL=Z.map((r,i)=>slots(i));marks();fsBar();
  const list=sel==null&&(tab=='ruas'||tab=='pessoas');$('sb').hidden=!list;if(list)$('q').placeholder=tab=='ruas'?'Procurar rua ou código postal':'Procurar nome, número ou nota';
  for(const b of $('nav').children)b.setAttribute('aria-current',sel==null&&b.dataset.tab==tab);
  $('sh').innerHTML=sel!=null?(door!=null?vDoor():vStreet()):tab=='ruas'?vRuas():tab=='pessoas'?vPessoas():tab=='menu'?vMenu():vHome()}
@@ -347,7 +363,7 @@ function drawMe(){const g=$('meg');if(!g)return;if(!me){g.innerHTML='';return}co
  g.innerHTML=`<circle class="acc" cx="${x}" cy="${y}" r="${Math.max(me.acc,3)}"/><path class="me" d="M0 ${-s}L${s*.78} ${s*.75}L0 ${s*.38}L${-s*.78} ${s*.75}Z" transform="translate(${x} ${y}) rotate(${me.hd||0})"/>`}
 function nearDoor(){if(!me||!Z.length)return null;let b=null,bd=1e9;Z.forEach((r,i)=>{for(const d of DOORS[i]){const dd=Math.hypot(d.x-me.p[0],d.y-me.p[1]);if(dd<bd){bd=dd;b=[i,d.n]}}
  for(const s of SL[i]||[])if(s.h&&s.h.x!=null){const dd=Math.hypot(s.h.x-me.p[0],s.h.y-me.p[1]);if(dd<bd){bd=dd;b=[i,s.num]}}});return bd<35?b:null}
-function showNear(){const n=nearDoor(),el=$('nr');if(!n){el.innerHTML='';return}const[i,num]=n;el.innerHTML=`<div class="near"><span>Estás junto a <b>${E(ab(Z[i]))}, ${E(num)}</b></span><button class="pri" id="nro">Abrir</button></div>`;$('nro').onclick=()=>{fly(i,num);openDoor(i,num)}}
+function showNear(){fsBar();const n=nearDoor(),el=$('nr');if(!n){el.innerHTML='';return}const[i,num]=n;el.innerHTML=`<div class="near"><span>Estás junto a <b>${E(ab(Z[i]))}, ${E(num)}</b></span><button class="pri" id="nro">Abrir</button></div>`;$('nro').onclick=()=>{fly(i,num);openDoor(i,num)}}
 function onPos(p){const c=p.coords,first=!me;me={p:PJ(c.latitude,c.longitude),acc:c.accuracy||20,hd:(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)?c.heading:(me&&me.hd)};
  const out=B&&(me.p[0]<B.x-800||me.p[0]>B.x+B.w+800||me.p[1]<B.y-800||me.p[1]>B.y+B.h+800);
  const g=$('gpsb');g.hidden=false;g.innerHTML=out?'<b>Estás fora da zona</b>':`<b>GPS</b> · ±${Math.round(c.accuracy)} m`;
