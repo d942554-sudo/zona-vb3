@@ -32,6 +32,7 @@ h1{font:600 17px/1 Inter,system-ui;margin:0;letter-spacing:-.01em}
 #m .me{fill:var(--grn);stroke:#fff;stroke-width:calc(var(--w05)*2);filter:drop-shadow(0 1px 2px rgb(0 0 0/.3))}
 .ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
 .ctl button{width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:12px;background:#f4eee3;color:var(--ink);font-size:18px;font-weight:500;box-shadow:0 4px 10px -4px rgb(90 70 40/.4),inset 0 1px 0 #fff}
+.ctl .v3{font-size:13px;font-weight:700;letter-spacing:.02em}
 .ctl button[aria-pressed=true]{background:var(--grn);color:#fff}
 .gpsb{position:absolute;left:12px;top:12px;max-width:calc(100% - 70px);background:#f4eee3;border-radius:12px;padding:7px 11px;font-size:12px;color:var(--mut);box-shadow:0 4px 10px -4px rgb(90 70 40/.4)}
 .gpsb[hidden]{display:none}.gpsb b{color:var(--ink);font-weight:600}
@@ -93,7 +94,7 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 <div id="app">
 <header><h1>Zona VB3</h1><span id="sync" class="sync">A carregar…</span></header>
 <div class="mapw" id="mw"><canvas id="cv"></canvas><svg id="m" role="img" aria-label="Mapa da zona VB3"></svg>
-<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button></div>
+<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button><button id="v3" class="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
 <div class="gpsb" id="gpsb" hidden></div><div class="load" id="load">A carregar o mapa…</div></div>
 <section class="sheet" id="sheet" aria-live="polite"><div id="nr"></div><div id="sb" hidden><input id="q" type="search" placeholder="Procurar" aria-label="Procurar"></div><div id="sh"></div></section>
 <nav id="nav">
@@ -137,7 +138,7 @@ const nz=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]
 const eq=(a,b)=>nz(a)==nz(b);
 const IC={o:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg>',p:'<svg viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z"/><circle cx="8" cy="6.3" r="1.6"/></svg>'};
 let Z=[],DOORS=[],ZK={},SL=[],H=[],BLD=[],ZP=[],sel=null,door=null,todo=false,tab='home',coll=null,cur=null,undo=null,tt=null,VS=[];
-let wid=null,follow=false,me=null,wl=null;
+let wid=null,follow=false,me=null,wl=null,V3=true;try{V3=localStorage.getItem('vb3-vista')!='2d'}catch(e){}
 const LS='vb3-casas';
 const ld=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 const sv=()=>{try{localStorage.setItem(LS,JSON.stringify(H))}catch(e){}};
@@ -197,10 +198,10 @@ function draw(){if(!L||!vb)return;const r=svg.getBoundingClientRect(),dpr=Math.m
  cx.setLineDash([ww(2,3),ww(2,3)]);cx.strokeStyle='#d6cab5';cx.lineWidth=ww(1.2,1);cx.stroke(L.pa);cx.setLineDash([]);
  cx.strokeStyle='#ddd1bc';cx.lineWidth=mn+2.4*u;cx.stroke(L.mn);cx.lineWidth=mj+2.4*u;cx.stroke(L.mj);
  cx.strokeStyle='#f7f2e9';cx.lineWidth=mn;cx.stroke(L.mn);cx.strokeStyle='#faf6ef';cx.lineWidth=mj;cx.stroke(L.mj);
- const flat=sc<.45;
+ const flat=!V3||sc<.45;
  if(!flat){cx.fillStyle='rgba(120,92,55,.11)';for(const b of L.bs){if(b.x1<wx0||b.x0>wx1||b.y1<wy0||b.y0>wy1)continue;cx.save();cx.translate(b.h*.5,b.h*.32);cx.fill(b.foot);cx.translate(b.h*.25,b.h*.16);cx.fill(b.foot);cx.restore()}}
  for(const b of L.bs){if(b.x1<wx0||b.x0>wx1||b.y1<wy0||b.y0>wy1)continue;
-  if(flat){cx.fillStyle='#e9dfcc';cx.fill(b.foot);continue}
+  if(flat){cx.fillStyle=V3?'#e9dfcc':'#f3ecdf';cx.fill(b.foot);if(!V3&&sc>=.45){cx.strokeStyle='rgba(160,138,104,.45)';cx.lineWidth=.8*u;cx.stroke(b.foot)}continue}
   cx.fillStyle='#e2d7c3';cx.fill(b.W[0]);cx.fillStyle='#e8dfcd';cx.fill(b.W[1]);cx.fillStyle='#d6c9b1';cx.fill(b.W[2]);
   cx.fillStyle='#f5efe4';cx.fill(b.roof);cx.strokeStyle='rgba(160,138,104,.28)';cx.lineWidth=.7*u;cx.stroke(b.roof)}
 }
@@ -212,6 +213,8 @@ function setVB(){if(!vb)return;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.
  for(const c of svg.querySelectorAll('.dm'))c.setAttribute('r',Math.min(4.5/sc,3).toFixed(2));
  drawMe();svg.classList.toggle('z1',sc>=.75);sched()}
 const zoom=(f,cx_,cy_)=>{cx_??=vb.x+vb.w/2;cy_??=vb.y+vb.h/2;const w=Math.min(B.w*2.2,Math.max(70,vb.w*f)),k=w/vb.w;vb={x:cx_-(cx_-vb.x)*k,y:cy_-(cy_-vb.y)*k,w,h:vb.h*k};setVB()};
+const v3b=()=>{const b=$('v3');b.textContent=V3?'2D':'3D';b.setAttribute('aria-label',V3?'Ver de cima (2D)':'Ver em 3D')};v3b();
+$('v3').onclick=()=>{V3=!V3;try{localStorage.setItem('vb3-vista',V3?'3d':'2d')}catch(e){}v3b();sched()};
 $('zi').onclick=()=>vb&&zoom(.6);$('zo').onclick=()=>vb&&zoom(1/.6);$('zf').onclick=()=>{if(B){vb={...B};setVB()}};
 svg.addEventListener('wheel',e=>{if(!vb)return;e.preventDefault();const[x,y]=toS(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
 const pt=new Map();let last=null,mv=0,pin=0,dt=null;
@@ -226,10 +229,10 @@ svg.addEventListener('pointercancel',e=>{pt.delete(e.pointerId);pin=0;mv=99});
 const inP=(b,x,y,dy)=>{let c=false;const n=b.length;for(let i=1,j=n-2;i<n;j=i,i+=2){const xi=b[i],yi=b[i+1]-dy,xj=b[j],yj=b[j+1]-dy;if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
 function dseg(px,py,a){let m=1e9;for(let i=2;i<a.length;i+=2){const x1=a[i-2],y1=a[i-1],dx=a[i]-x1,dy=a[i+1]-y1,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/l)):0;m=Math.min(m,Math.hypot(px-x1-t*dx,py-y1-t*dy))}return m}
 function near(x,y){let bi=null,bd=1e9;Z.forEach((r,i)=>{let d=1e9;for(const p of ZP[i])d=Math.min(d,dseg(x,y,p));for(const o of DOORS[i])d=Math.min(d,Math.hypot(o.x-x,o.y-y));if(i===sel)d*=.6;if(d<bd){bd=d;bi=i}});return bi}
-function tapB(cx_,cy_){const[x,y]=toS(cx_,cy_);let hit=null;for(let k=BLD.length-1;k>=0&&!hit;k--){const b=BLD[k];if(inP(b,x,y,hgt(b))||inP(b,x,y,0))hit=b}
+function tapB(cx_,cy_){const[x,y]=toS(cx_,cy_);let hit=null;for(let k=BLD.length-1;k>=0&&!hit;k--){const b=BLD[k];if((V3&&inP(b,x,y,hgt(b)))||inP(b,x,y,0))hit=b}
  if(!hit){toast('Toca em cima de um prédio para juntar uma casa');return}
  let sx=0,sy=0,n=0;for(let i=1;i<hit.length;i+=2){sx+=hit[i];sy+=hit[i+1];n++}const bx=Math.round(sx/n),by=Math.round(sy/n);
- let d='';for(let i=1;i<hit.length;i+=2)d+=(i==1?'M':'L')+hit[i]+' '+(hit[i+1]-hgt(hit)).toFixed(1);$('bsel').setAttribute('d',d+'Z');
+ let d='';for(let i=1;i<hit.length;i+=2)d+=(i==1?'M':'L')+hit[i]+' '+(hit[i+1]-(V3?hgt(hit):0)).toFixed(1);$('bsel').setAttribute('d',d+'Z');
  const i=near(bx,by);if(i==null)return;if(sel!==i){sel=i;door=null;hil();render()}
  form(null,{s:KEY(Z[i]),x:bx,y:by})}
 const CC={vis:'var(--vis)',aus:'var(--aus)',nao:'var(--nao)',por:'#a89c87'};
