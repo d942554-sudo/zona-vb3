@@ -1,4 +1,4 @@
-const C='vb3-v2',F=['./','index.html','map.json','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='vb3-v4',F=['./','index.html','map.json','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','maplibre-gl-csp.js','maplibre-gl-csp-worker.js','maplibre-gl.css','glyphs.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const fromCache=r=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode=='navigate'?caches.match('index.html'):undefined));
