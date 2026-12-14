@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mapa Zona VB3</title>
 <meta name="description" content="Clean, minimal cream-coloured map app for a door-to-door street zone, styled like a soft clay 3D city model with raised buildings and a light route line. Pick a street to see its door numbers, log who lives in each house with visit status and notes, and browse streets, people and progress from a bottom tab bar. Like a minimalist navigation or territory tracker.">
-<meta name="theme-color" content="#efe7d8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Zona VB3"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#efe7d8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Zona VB3"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#efe7d8;--card:#f4eee3;--ink:#1d1c1a;--mut:#857b6c;--rule:#1d1c1a;--soft:#ddd2bf;--grn:#1fbf4f;--vis:#1fbf4f;--aus:#e9a23b;--nao:#e5484d;--por:#b5aa96}
@@ -101,6 +101,7 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 .seg{display:inline-flex;border:1px solid var(--ink);border-radius:22px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:38px;padding:0 13px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps{margin:10px 0 0;padding-left:20px}.steps li{margin:8px 0}.kb{display:inline-block;border:1px solid var(--soft);border-radius:8px;padding:0 6px;background:#fff8}
 .hist{margin:12px 0 0;font-size:13px;color:var(--mut)}.hist div{display:flex;gap:8px;align-items:center;padding:3px 0}
 #m .hn.hs.hc,#m .cm.hc{display:none}
 #app.fs .mapw{position:fixed;inset:0;margin:0;border-radius:0;z-index:5}
@@ -133,6 +134,7 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 <label class="fld">Notas<textarea name="notas" placeholder="Ex.: voltar ao fim da tarde"></textarea></label>
 <div class="hist" id="fhist"></div><div class="acts"><button class="pri" value="save">Guardar</button><button value="next">Guardar e seguinte</button><button type="button" id="fcan">Cancelar</button><button type="button" id="fdel" class="del">Apagar</button></div>
 </form></dialog>
+<dialog id="ins"><h2>Instalar a app</h2><div id="inst"></div><div class="acts"><button class="pri" id="insc">Fechar</button></div></dialog>
 <dialog id="bk"><h2>Cópia de segurança</h2><p class="hint">Os registos ficam só neste telemóvel. Exporta de vez em quando e guarda o ficheiro.</p>
 <div class="acts"><button class="pri" id="exf">Descarregar ficheiro</button><button id="exc">Copiar texto</button></div>
 <label class="fld">Importar: cola o texto exportado (desta app ou da versão do Claude)<textarea id="imt" placeholder="Cola aqui o texto"></textarea></label>
@@ -163,6 +165,16 @@ const IC={o:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg>',p:'<s
 let Z=[],DOORS=[],ZK={},SL=[],H=[],BLD=[],ZP=[],sel=null,door=null,todo=false,side='a',tab='home',coll=null,cur=null,undo=null,tt=null,VS=[];
 let wid=null,follow=false,me=null,wl=null,V3=true;try{V3=localStorage.getItem('vb3-vista')!='2d'}catch(e){}
 const LS='vb3-casas';
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let insHide=false;try{insHide=localStorage.getItem('vb3-ins')=='1'}catch(e){}
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+addEventListener('appinstalled',()=>{bip=null;insHide=true;toast('App instalada');render()});
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+async function install(){if(bip){const e=bip;bip=null;try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome=='accepted')return}catch(_){}}
+ const inApp=/FBAN|FBAV|Instagram|Line\/|GSA\//.test(navigator.userAgent),saf=IOS&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+ $('inst').innerHTML=IOS?(saf?`<ol class="steps"><li>Toca no botão <b>Partilhar</b> <span class="kb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 11H6v10h12V11h-2"/></svg></span>, em baixo (ou em cima no iPad).</li><li>Desce e toca em <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>. O ícone “Zona VB3” aparece no ecrã principal.</li></ol>`:`<p class="hint">No iPhone, a app só se instala a partir do <b>Safari</b>. Copia o endereço, abre-o no Safari e volta a carregar em “Instalar app”.</p>`)
+ :`<ol class="steps"><li>Abre o menu do Chrome <span class="kb">⋮</span>, em cima à direita.</li><li>Toca em <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b>).</li><li>Confirma em <b>Instalar</b>.</li></ol>`+(inApp?'<p class="hint">Estás num navegador dentro de outra app. Abre o endereço no Chrome primeiro.</p>':'');
+ $('ins').showModal()}
 const ld=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 const sv=()=>{try{localStorage.setItem(LS,JSON.stringify(H))}catch(e){}};
 const sync=t=>{$('sync').textContent=t};
@@ -299,7 +311,7 @@ function vHome(){const c=tot(),p=c.n?Math.round((c.vis+c.nao)/c.n*100):0;
  const ts=Z.map((r,i)=>[r,i,cnt(i)]).filter(([,,c])=>c.n&&c.por).sort((a,b)=>b[2].por-a[2].por)[0];
  return route('Zona VB3','Valbom')+kv('Portas',c.n)+kv('Visitadas',c.vis)+kv('Ninguém em casa',c.aus)+kv('Por visitar',c.por)+kv('Progresso',p+'%')+
  (ts?`<button class="row" data-r="${ts[1]}"><span class="t">Mais por fazer<small>${E(KEY(ts[0]))} · ${ts[2].por} portas</small></span><span class="r">Abrir →</span></button>`:'')+
- '<p class="hint">Toca numa rua no mapa para ver as portas. Para juntar uma casa que falta, toca no prédio dela.</p>'}
+ (SITE&&!STANDALONE&&!insHide?`<div class="near"><span><b>Instala a app</b> para a abrires do ecrã principal, mesmo sem rede.</span><button class="pri" id="ins2">Instalar</button><button id="ins3" aria-label="Agora não">✕</button></div>`:'')+'<p class="hint">Toca numa rua no mapa para ver as portas. Para juntar uma casa que falta, toca no prédio dela.</p>'}
 function vRuas(){const q=nz($('q').value);const rs=Z.map((r,i)=>[r,i]).filter(([r])=>!q||nz(KEY(r)+' '+r.cp).includes(q));
  return rs.map(([r,i])=>{const c=cnt(i);return `<button class="row" data-r="${i}"><span class="t">${E(KEY(r))}<small>${E(r.cp)} · ${c.n} porta${c.n==1?'':'s'}</small></span><span class="r">${c.n?`${c.vis+c.nao}/${c.n}`:'—'} →</span></button>`}).join('')||'<p class="hint">Nenhuma rua encontrada.</p>'}
 function vPessoas(){const q=nz($('q').value);if(!H.length)return '<p class="hint">Ainda não há casas registadas. Escolhe uma rua e toca numa porta.</p>';
@@ -308,6 +320,7 @@ function vPessoas(){const q=nz($('q').value);if(!H.length)return '<p class="hint
 function vMenu(){return route('Zona VB3','Opções')+
  `<button class="row" id="cpa"><span class="t">Copiar lista em texto<small>Todas as casas registadas, para enviar por mensagem</small></span><span class="r">→</span></button>`+
  (SITE?`<button class="row" id="bko"><span class="t">Cópia de segurança<small>Descarregar, copiar ou importar registos</small></span><span class="r">→</span></button>`:`<button class="row" id="exj"><span class="t">Exportar dados<small>Copia os registos para importar na versão com GPS</small></span><span class="r">→</span></button>`)+
+ (SITE?(STANDALONE?'':`<button class="row" id="ins1"><span class="t">Instalar app<small>Ícone no ecrã principal, abre em ecrã inteiro e funciona sem rede</small></span><span class="r">→</span></button>`):`<a class="row" href="https://d942554-sudo.github.io/zona-vb3/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="t">Instalar no telemóvel<small>Abre a versão com GPS, que se instala como app. Os registos não passam sozinhos: usa “Exportar dados”.</small></span><span class="r">↗</span></a>`)+
  `<button class="row" id="fit"><span class="t">Ver a zona inteira</span><span class="r">→</span></button>`+
  `<p class="note">${E($('sync').textContent)}. Mapa e números de porta: © colaboradores do OpenStreetMap, Overture Maps.</p>`}
 function vStreet(){const r=Z[sel],c=cnt(sel),groups=[];for(const s of SL[sel]){const g=groups[groups.length-1];if(g&&eq(g.n,s.num))g.s.push(s);else groups.push({n:s.num,s:[s]})}
@@ -348,6 +361,8 @@ $('sh').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)re
  else if(t.id=='cpa')cp(txt(Z.map((r,i)=>i)));
  else if(t.id=='exj')cp(JSON.stringify(H));
  else if(t.id=='bko')$('bk').showModal();
+ else if(t.id=='ins1'||t.id=='ins2')install();
+ else if(t.id=='ins3'){insHide=true;try{localStorage.setItem('vb3-ins','1')}catch(e){}render()}
  else if(t.id=='fit'){vb={...B};setVB()}});
 $('q').addEventListener('input',render);
 /* formulário */
@@ -392,7 +407,7 @@ function imp(t){let v;try{v=JSON.parse(t)}catch(e){toast('Texto inválido');retu
  sv();render();toast(n+' casas importadas');$('bk').close()}
 $('exf').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(H)],{type:'application/json'}));a.download='zona-vb3-'+new Date().toLocaleDateString('pt-PT').replace(/\//g,'-')+'.json';document.body.appendChild(a);a.click();a.remove()};
 $('exc').onclick=()=>cp(JSON.stringify(H));$('imb').onclick=()=>imp($('imt').value);
-$('imf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(imp)};$('bkc').onclick=()=>$('bk').close();
+$('imf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(imp)};$('bkc').onclick=()=>$('bk').close();$('insc').onclick=()=>$('ins').close();
 /* GPS (só na versão fora do Claude) */
 const KX=Math.cos(41.13*Math.PI/180),PJ=(la,lo)=>[(lo+8.57)*KX*1e5,-(la-41.14)*1e5];
 function drawMe(){const g=$('meg');if(!g)return;if(!me){g.innerHTML='';return}const[x,y]=me.p,s=Math.min(9/geo().sc,6);
