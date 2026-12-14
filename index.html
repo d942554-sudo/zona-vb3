@@ -32,6 +32,7 @@ h1{font:600 17px/1 Inter,system-ui;margin:0;letter-spacing:-.01em}
 #m .me{fill:var(--grn);stroke:#fff;stroke-width:calc(var(--w05)*2);filter:drop-shadow(0 1px 2px rgb(0 0 0/.3))}
 .ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
 .ctl button{width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:12px;background:#f4eee3;color:var(--ink);font-size:18px;font-weight:500;box-shadow:0 4px 10px -4px rgb(90 70 40/.4),inset 0 1px 0 #fff}
+.ctl2{top:auto;bottom:12px;flex-direction:row}#app.fs .ctl.ctl2{top:auto;bottom:calc(80px + env(safe-area-inset-bottom))}
 .ctl .v3{font-size:13px;font-weight:700;letter-spacing:.02em}
 .ctl button[aria-pressed=true]{background:var(--grn);color:#fff}
 .gpsb{position:absolute;left:12px;top:12px;max-width:calc(100% - 70px);background:#f4eee3;border-radius:12px;padding:7px 11px;font-size:12px;color:var(--mut);box-shadow:0 4px 10px -4px rgb(90 70 40/.4)}
@@ -42,7 +43,7 @@ h1{font:600 17px/1 Inter,system-ui;margin:0;letter-spacing:-.01em}
 input,textarea,select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--soft);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
 input::placeholder,textarea::placeholder{color:#a89e8e}
 textarea{min-height:72px;resize:vertical}
-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:4px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--soft)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:4px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--soft)}
 nav button{border:0;background:none;min-height:52px;display:grid;place-items:center;gap:2px;color:#9a8f7f;padding:4px 0;font:500 11px Inter,system-ui;border-radius:12px}
 nav svg{width:24px;height:24px;fill:currentColor}
 nav button[aria-current=true]{color:var(--ink)}
@@ -85,11 +86,23 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 .chips label{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--soft);border-radius:20px;cursor:pointer;font-size:14px;color:var(--ink)}
 .chips input:checked+label{border-color:var(--ink);background:#fff8}
 .chips input:focus-visible+label{outline:2px solid var(--grn)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:22px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 20px);font-size:14px}
+.toast{white-space:nowrap;font-size:13px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:22px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100vw - 20px);font-size:14px}
 .toast[hidden]{display:none}
 .toast button{border-color:var(--bg);color:var(--bg);min-height:34px}
 .near{display:flex;gap:10px;align-items:center;border:1px solid var(--grn);border-radius:16px;padding:8px 8px 8px 14px;margin:0 0 10px}
 .near span{flex:1;font-size:14px}
+.rw{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--soft)}.rw:last-child{border-bottom:0}
+.rw .row{border-bottom:0;flex:1;min-width:0}
+.qk{display:flex;gap:6px;flex:none}
+.q{min-height:40px;height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--soft);font-size:13px;color:var(--ink);background:transparent}
+.q.v{width:40px;padding:0;font-size:17px}
+.q[aria-pressed=true].v{background:var(--vis);border-color:var(--vis);color:#fff}
+.q[aria-pressed=true].a{background:var(--aus);border-color:var(--aus);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:22px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px;padding:0 13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hist{margin:12px 0 0;font-size:13px;color:var(--mut)}.hist div{display:flex;gap:8px;align-items:center;padding:3px 0}
+#m .hn.hs.hc,#m .cm.hc{display:none}
 #app.fs .mapw{position:fixed;inset:0;margin:0;border-radius:0;z-index:5}
 #app.fs header,#app.fs .sheet,#app.fs nav{visibility:hidden}
 #app.fs .ctl{top:calc(12px + env(safe-area-inset-top))}#app.fs .gpsb{top:calc(12px + env(safe-area-inset-top))}
@@ -101,14 +114,14 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 <div id="app">
 <header><h1>Zona VB3</h1><span id="sync" class="sync">A carregar…</span></header>
 <div class="mapw" id="mw"><canvas id="cv"></canvas><svg id="m" role="img" aria-label="Mapa da zona VB3"></svg>
-<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button><button id="fsc" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button><button id="v3" class="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
+<div class="ctl" id="ctl"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zf" aria-label="Ver zona inteira">⤢</button></div><div class="ctl ctl2" id="ctl2"><button id="fsc" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button><button id="v3" class="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
 <div class="gpsb" id="gpsb" hidden></div><div class="fsb" id="fsb"></div><div class="load" id="load">A carregar o mapa…</div></div>
 <section class="sheet" id="sheet" aria-live="polite"><div id="nr"></div><div id="sb" hidden><input id="q" type="search" placeholder="Procurar" aria-label="Procurar"></div><div id="sh"></div></section>
 <nav id="nav">
 <button data-tab="home" aria-current="true" aria-label="Resumo"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>Resumo</button>
 <button data-tab="ruas" aria-label="Ruas"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12zm0-9.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg>Ruas</button>
 <button data-tab="pessoas" aria-label="Pessoas"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.6 8.5-7.6s8.5 3 8.5 7.6z"/></svg>Pessoas</button>
-<button data-tab="menu" aria-label="Mais"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>Mais</button>
+<button data-tab="voltar" aria-label="Revisitar casas sem ninguém"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.6 5.5l2 .7A6 6 0 1 0 12 6h-.5l1.8 1.8-1.4 1.4L7.7 5l4.2-4.2 1.4 1.4L11.4 4z"/></svg>Revisitar</button><button data-tab="menu" aria-label="Mais"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/></svg>Mais</button>
 </nav>
 </div>
 <dialog id="dlg"><form id="frm">
@@ -118,7 +131,7 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 <p class="fld" style="margin-bottom:0">Estado</p><div class="chips" id="fst"></div>
 <label class="fld">Quem mora<textarea name="nomes" id="fnom" placeholder="Um nome por linha"></textarea></label>
 <label class="fld">Notas<textarea name="notas" placeholder="Ex.: voltar ao fim da tarde"></textarea></label>
-<div class="acts"><button class="pri" value="save">Guardar</button><button value="next">Guardar e seguinte</button><button type="button" id="fcan">Cancelar</button><button type="button" id="fdel" class="del">Apagar</button></div>
+<div class="hist" id="fhist"></div><div class="acts"><button class="pri" value="save">Guardar</button><button value="next">Guardar e seguinte</button><button type="button" id="fcan">Cancelar</button><button type="button" id="fdel" class="del">Apagar</button></div>
 </form></dialog>
 <dialog id="bk"><h2>Cópia de segurança</h2><p class="hint">Os registos ficam só neste telemóvel. Exporta de vez em quando e guarda o ficheiro.</p>
 <div class="acts"><button class="pri" id="exf">Descarregar ficheiro</button><button id="exc">Copiar texto</button></div>
@@ -138,13 +151,16 @@ const ab=r=>(AB[r.t]||r.t)+' '+r.n;
 const gm=(r,n)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${r.t} ${r.n}${n?' '+n:''}, ${r.cp} Valbom, Gondomar, Portugal`);
 const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fd=t=>new Date(t).toLocaleDateString('pt-PT',{day:'numeric',month:'short'});
+const fdt=t=>new Date(t).toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const dl=n=>String(n??'').replace(/^S N$/i,'s/n').replace(/^CASA (\d+)$/i,'Casa $1').replace(/^CP (\d+)$/i,'$1').replace(/^(\d+) (\d+)$/,'$1/$2').replace(/(^|\s)C (\d+)$/,'$1C$2');
+const par=n=>{const k=parseInt(n,10);return isNaN(k)?null:k%2};
 const nm=h=>String(h.nomes||'').split('\n').map(s=>s.trim()).filter(Boolean).join(', ');
 const nc=(a,b)=>String(a||'').localeCompare(String(b||''),'pt',{numeric:true});
 const cmp=(a,b)=>nc(a.s,b.s)||nc(a.num,b.num)||nc(a.frac,b.frac);
 const nz=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
 const eq=(a,b)=>nz(a)==nz(b);
 const IC={o:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg>',p:'<svg viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z"/><circle cx="8" cy="6.3" r="1.6"/></svg>'};
-let Z=[],DOORS=[],ZK={},SL=[],H=[],BLD=[],ZP=[],sel=null,door=null,todo=false,tab='home',coll=null,cur=null,undo=null,tt=null,VS=[];
+let Z=[],DOORS=[],ZK={},SL=[],H=[],BLD=[],ZP=[],sel=null,door=null,todo=false,side='a',tab='home',coll=null,cur=null,undo=null,tt=null,VS=[];
 let wid=null,follow=false,me=null,wl=null,V3=true;try{V3=localStorage.getItem('vb3-vista')!='2d'}catch(e){}
 const LS='vb3-casas';
 const ld=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
@@ -154,7 +170,7 @@ const sync=t=>{$('sync').textContent=t};
 function slots(i){const k=KEY(Z[i]),hs=H.filter(h=>h.s==k),used=new Set(),o=[];
  for(const d of DOORS[i])for(const u of d.u.length?d.u:['']){const h=hs.find(h=>!used.has(h.id)&&eq(h.num,d.n)&&eq(h.frac,u));if(h)used.add(h.id);o.push({num:d.n,frac:u,h})}
  for(const h of hs)if(!used.has(h.id))o.push({num:h.num,frac:h.frac||'',h});
- return o.sort((a,b)=>nc(a.num,b.num)||nc(a.frac,b.frac))}
+ for(const x of o)x.z=i;return o.sort((a,b)=>nc(a.num,b.num)||nc(a.frac,b.frac))}
 const isDone=s=>s.h&&(s.h.e=='vis'||s.h.e=='nao');
 const sk=s=>s.h&&SM[s.h.e]?s.h.e:'por';
 function cnt(i){const c={n:0,por:0,aus:0,vis:0,nao:0,reg:0};for(const s of SL[i]||[]){c.n++;if(s.h)c.reg++;c[sk(s)]++}return c}
@@ -173,7 +189,7 @@ function build(D){Z=D.zone;Z.forEach((r,i)=>ZK[KEY(r)]=i);DOORS=Z.map(()=>[]);BL
  let defs='<filter id="gf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="gb" stdDeviation="3"/></filter>',lab='',k=0;
  for(const[n,ls]of Object.entries(best)){ls.sort((a,b)=>b[0]-a[0]);for(const[j,[l,p]]of ls.entries()){if(l<70||(j>0&&l<260))continue;let q=p;if(q[q.length-2]<q[0]){q=[];for(let i=p.length-2;i>=0;i-=2)q.push(p[i],p[i+1])}defs+=`<path id="L${k}" d="${pd(q)}"/>`;lab+=`<text class="nl"><textPath href="#L${k}" startOffset="50%" text-anchor="middle">${E(n)}</textPath></text>`;k++}}
  const zs=ZG.map((d,i)=>d?`<g data-i="${i}"><path class="st" d="${d}"/><path class="hit" d="${d}"/></g>`:'').join('');
- const hn=D.a.filter(a=>a[2]>=0).map(a=>`<text class="hn" x="${a[0]}" y="${a[1]}" data-z="${a[2]}" data-n="${E(a[3])}">${E(a[3])}</text>`).join('');
+ const hn=D.a.filter(a=>a[2]>=0).map(a=>`<text class="hn" x="${a[0]}" y="${a[1]}" data-z="${a[2]}" data-n="${E(a[3])}">${E(dl(a[3]))}</text>`).join('');
  const P=D.roads.flatMap(r=>r.z!=null?[r.p]:[]).concat(D.a.filter(a=>a[2]>=0).map(a=>[a[0],a[1]]));
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of P)for(let i=0;i<p.length;i+=2){x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1])}
  B={x:x0-60,y:y0-60,w:x1-x0+120,h:y1-y0+120};vb={...B};
@@ -218,7 +234,10 @@ function setVB(){if(!vb)return;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.
  v('--wz',1.6/sc);v('--wzs',5/sc);v('--wgl',9/sc);v('--wfl',1.4/sc);v('--wh',22/sc);v('--w05',.9/sc);v('--fs',10.5/sc+'px');v('--fn',Math.min(11/sc,5.5)+'px');v('--fns',Math.min(12/sc,6.5)+'px');v('--fh',3/sc);
  $('gb')?.setAttribute('stdDeviation',(2.5/sc).toFixed(2));const gl=$('glow');if(gl)gl.setAttribute('transform',`translate(${(2/sc).toFixed(2)} ${(3/sc).toFixed(2)})`);
  for(const c of svg.querySelectorAll('.dm'))c.setAttribute('r',Math.min(4.5/sc,3).toFixed(2));
- drawMe();svg.classList.toggle('z1',sc>=.75);sched()}
+ drawMe();svg.classList.toggle('z1',sc>=.75);declut();sched()}
+function declut(){if(sel==null||!vb)return;const{sc,ox,oy}=geo(),fs=Math.min(12/sc,6.5)*sc,P=[];
+ for(const t of svg.querySelectorAll('#hn .hn.hs,#dd .cm')){const x=(+t.getAttribute('x')-vb.x)*sc+ox,y=(+t.getAttribute('y')-vb.y)*sc+oy,w=t.textContent.length*fs*.62+3,h=fs+1;
+  const hit=P.some(b=>Math.abs(b[0]-x)*2<b[2]+w&&Math.abs(b[1]-y)*2<b[3]+h);t.classList.toggle('hc',hit);if(!hit)P.push([x,y,w,h])}}
 const zoom=(f,cx_,cy_)=>{cx_??=vb.x+vb.w/2;cy_??=vb.y+vb.h/2;const w=Math.min(B.w*2.2,Math.max(70,vb.w*f)),k=w/vb.w;vb={x:cx_-(cx_-vb.x)*k,y:cy_-(cy_-vb.y)*k,w,h:vb.h*k};setVB()};
 const v3b=()=>{const b=$('v3');b.textContent=V3?'2D':'3D';b.setAttribute('aria-label',V3?'Ver de cima (2D)':'Ver em 3D')};v3b();
 $('v3').onclick=()=>{V3=!V3;try{localStorage.setItem('vb3-vista',V3?'3d':'2d')}catch(e){}v3b();sched()};
@@ -255,10 +274,10 @@ const CC={vis:'var(--vis)',aus:'var(--aus)',nao:'var(--nao)',por:'#a89c87'};
 function marks(){const dd=$('dd');if(!dd)return;if(sel==null){dd.innerHTML='';return}
  const by={};for(const s of SL[sel])(by[nz(s.num)]??=[]).push(s);
  dd.innerHTML=DOORS[sel].map(d=>`<circle class="dm" cx="${d.x}" cy="${d.y-7}" r="2" data-z="${sel}" data-n="${E(d.n)}" style="fill:${CC[gst(by[nz(d.n)]||[])]};cursor:pointer"/>`).join('')
- +SL[sel].filter(s=>s.h&&s.h.x!=null&&!DOORS[sel].some(d=>eq(d.n,s.num))).map(s=>`<circle class="dm" cx="${+s.h.x}" cy="${+s.h.y-7}" r="2" data-z="${sel}" data-n="${E(s.num)}" style="fill:${CC[sk(s)]};cursor:pointer"/><text class="cm" x="${+s.h.x}" y="${+s.h.y+3}" data-z="${sel}" data-n="${E(s.num)}">${E(s.num||'?')}</text>`).join('');setVB()}
+ +SL[sel].filter(s=>s.h&&s.h.x!=null&&!DOORS[sel].some(d=>eq(d.n,s.num))).map(s=>`<circle class="dm" cx="${+s.h.x}" cy="${+s.h.y-7}" r="2" data-z="${sel}" data-n="${E(s.num)}" style="fill:${CC[sk(s)]};cursor:pointer"/><text class="cm" x="${+s.h.x}" y="${+s.h.y+3}" data-z="${sel}" data-n="${E(s.num)}">${E(dl(s.num)||'?')}</text>`).join('');setVB()}
 function hil(){svg.querySelectorAll('.hs').forEach(p=>p.classList.remove('hs'));const g=sel==null?null:svg.querySelector(`#zs g[data-i="${sel}"]`);
  const d=g?g.firstChild.getAttribute('d'):'';$('glow')?.setAttribute('d',d);$('flow')?.setAttribute('d',d);const sg=$('sel');if(sg)sg.innerHTML=d?`<path class="st on" d="${d}"/>`:'';
- if(sel!=null)svg.querySelectorAll(`.hn[data-z="${sel}"]`).forEach(t=>t.classList.add('hs'))}
+ if(sel!=null)svg.querySelectorAll(`.hn[data-z="${sel}"]`).forEach(t=>t.classList.add('hs'));declut()}
 function fly(i,n){const P=[];for(const d of DOORS[i].filter(d=>n==null||eq(d.n,n)))P.push([d.x,d.y]);const g=svg.querySelector(`#zs g[data-i="${i}"] .st`);
  if(g&&n==null){const b=g.getBBox();P.push([b.x,b.y],[b.x+b.width,b.y+b.height])}if(!P.length)return;
  const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),{b}=geo(),asp=b.height/b.width||1;let w=Math.max(n==null?220:170,(Math.max(...X)-Math.min(...X))*1.5,(Math.max(...Y)-Math.min(...Y))*1.5/asp),h=w*asp;
@@ -268,7 +287,11 @@ function openDoor(i,n){if(sel!=i){sel=i;hil()}const s=SL[i].filter(s=>eq(s.num,n
 /* painel */
 const dot=k=>k=='por'?'<i class="dot no"></i>':`<i class="dot" style="--c:${SM[k][2]}"></i>`;
 const stl=s=>`<span class="r">${dot(sk(s))}${SM[sk(s)][1]}${s.h&&s.h.d?' · '+E(fd(s.h.d)):''}</span>`;
-const who=s=>s.h?`${E(nm(s.h)||'Sem nome')}${s.h.notas?`<small>${E(s.h.notas)}</small>`:''}`:'<small>Toca para registar</small>';
+const tent=h=>{const v=(h&&h.v||[]).filter(x=>x.e=='aus');return v.length?`<small>${v.length} tentativa${v.length==1?'':'s'} · última ${E(fdt(v[v.length-1].t))}</small>`:''};
+const who=s=>s.h?`${E(nm(s.h)||'Sem nome')}${s.h.notas?`<small>${E(s.h.notas)}</small>`:''}${sk(s)=='aus'?tent(s.h):''}`:'<small>Toca para registar</small>';
+const qb=(j,s)=>`<span class="qk"><button class="q a" data-q="aus" data-s="${j}" aria-label="Ninguém em casa" aria-pressed="${sk(s)=='aus'}">Ninguém</button><button class="q v" data-q="vis" data-s="${j}" aria-label="Visitado" aria-pressed="${sk(s)=='vis'}">✓</button></span>`;
+const srow=(s,j,n)=>`<div class="rw"><button class="row" data-s="${j}"><span class="n">${n}</span><span class="t">${who(s)}</span><span class="r">${dot(sk(s))}</span></button>${qb(j,s)}</div>`;
+const nlab=s=>`${E(dl(s.num)||'s/n')}${s.frac?`<small>${E(s.frac)}</small>`:''}`;
 const route=(a,b)=>`<div class="route"><span>${IC.o}${a}</span><i></i><span>${IC.p}${b}</span></div>`;
 const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 function tot(){const c={n:0,vis:0,aus:0,nao:0,por:0};Z.forEach((r,i)=>{const x=cnt(i);for(const k in c)c[k]+=x[k]});return c}
@@ -281,30 +304,37 @@ function vRuas(){const q=nz($('q').value);const rs=Z.map((r,i)=>[r,i]).filter(([
  return rs.map(([r,i])=>{const c=cnt(i);return `<button class="row" data-r="${i}"><span class="t">${E(KEY(r))}<small>${E(r.cp)} · ${c.n} porta${c.n==1?'':'s'}</small></span><span class="r">${c.n?`${c.vis+c.nao}/${c.n}`:'—'} →</span></button>`}).join('')||'<p class="hint">Nenhuma rua encontrada.</p>'}
 function vPessoas(){const q=nz($('q').value);if(!H.length)return '<p class="hint">Ainda não há casas registadas. Escolhe uma rua e toca numa porta.</p>';
  const m=H.filter(h=>!q||nz([h.s,h.num,h.frac,h.nomes,h.notas].join(' ')).includes(q)).sort(cmp);
- return `<p class="sec">${m.length} casa${m.length==1?'':'s'}</p>`+m.slice(0,200).map(h=>`<button class="row" data-h="${E(h.id)}"><span class="n">${E(h.num||'s/n')}${h.frac?`<small>${E(h.frac)}</small>`:''}</span><span class="t">${E(nm(h)||'Sem nome')}<small>${E(h.s)}</small></span>${stl({h})}</button>`).join('')}
+ return `<p class="sec">${m.length} casa${m.length==1?'':'s'}</p>`+m.slice(0,200).map(h=>`<button class="row" data-h="${E(h.id)}"><span class="n">${E(dl(h.num)||'s/n')}${h.frac?`<small>${E(h.frac)}</small>`:''}</span><span class="t">${E(nm(h)||'Sem nome')}<small>${E(h.s)}</small></span>${stl({h})}</button>`).join('')}
 function vMenu(){return route('Zona VB3','Opções')+
  `<button class="row" id="cpa"><span class="t">Copiar lista em texto<small>Todas as casas registadas, para enviar por mensagem</small></span><span class="r">→</span></button>`+
  (SITE?`<button class="row" id="bko"><span class="t">Cópia de segurança<small>Descarregar, copiar ou importar registos</small></span><span class="r">→</span></button>`:`<button class="row" id="exj"><span class="t">Exportar dados<small>Copia os registos para importar na versão com GPS</small></span><span class="r">→</span></button>`)+
  `<button class="row" id="fit"><span class="t">Ver a zona inteira</span><span class="r">→</span></button>`+
  `<p class="note">${E($('sync').textContent)}. Mapa e números de porta: © colaboradores do OpenStreetMap, Overture Maps.</p>`}
 function vStreet(){const r=Z[sel],c=cnt(sel),groups=[];for(const s of SL[sel]){const g=groups[groups.length-1];if(g&&eq(g.n,s.num))g.s.push(s);else groups.push({n:s.num,s:[s]})}
- const gs=todo?groups.filter(g=>g.s.some(s=>!isDone(s))):groups;VS=[];
+ const both=groups.some(g=>par(g.n)===0)&&groups.some(g=>par(g.n)===1);if(!both)side='a';
+ const gs=groups.filter(g=>(!todo||g.s.some(s=>!isDone(s)))&&(side=='a'||par(g.n)===(side=='p'?0:1)));VS=[];
  return `<button class="back" id="bk1">← Voltar</button>`+route(E(ab(r)),E(r.cp))+kv('Fogos · aptos',`${r.f??'—'} · ${r.a??'—'}${r.p!=null?' ('+String(r.p).replace('.',',')+'%)':''}`)+kv('Feitas',`${c.vis+c.nao} de ${c.n}`)+(c.aus?kv('Ninguém em casa',c.aus):'')+
- `<div class="acts"><button class="pri" id="add">+ Casa</button>${c.n?`<button id="td" aria-pressed="${todo}">Só por fazer</button>`:''}<button id="nav1">Navegar ↗</button>${c.reg?'<button id="cps">Copiar</button>':''}</div>`+
- (gs.map(g=>{if(g.s.length==1){const s=g.s[0];VS.push(s);return `<button class="row" data-s="${VS.length-1}"><span class="n">${E(s.num||'s/n')}${s.frac?`<small>${E(s.frac)}</small>`:''}</span><span class="t">${who(s)}</span>${stl(s)}</button>`}
-  const d=g.s.filter(isDone).length;return `<button class="row" data-d="${E(g.n)}"><span class="n">${E(g.n)}<small>prédio</small></span><span class="t">${g.s.length} frações<small>${g.s.filter(s=>s.h).length} registadas</small></span><span class="r">${dot(gst(g.s))}${d}/${g.s.length} →</span></button>`}).join('')
- ||`<p class="hint">${c.n?'Está tudo feito nesta rua.':'Não há números de porta conhecidos nesta rua. Usa “+ Casa” ou toca num prédio.'}</p>`)+(c.n?'<p class="hint">Falta uma casa? Toca no prédio dela no mapa.</p>':'')}
+ `<div class="acts"><button class="pri" id="add">+ Casa</button>${c.n?`<button id="td" aria-pressed="${todo}">Só por fazer</button>`:''}<button id="nav1">Navegar ↗</button>${c.reg?'<button id="cps">Copiar</button>':''}${both?`<span class="seg" role="group" aria-label="Lado da rua">${[['a','Todos'],['p','Pares'],['i','Ímpares']].map(([k,l])=>`<button data-side="${k}" aria-pressed="${side==k}">${l}</button>`).join('')}</span>`:''}</div>`+
+ (gs.map(g=>{if(g.s.length==1){const s=g.s[0];VS.push(s);return srow(s,VS.length-1,nlab(s))}
+  const d=g.s.filter(isDone).length;return `<button class="row" data-d="${E(g.n)}"><span class="n">${E(dl(g.n))}<small>prédio</small></span><span class="t">${g.s.length} frações<small>${g.s.filter(s=>s.h).length} registadas</small></span><span class="r">${dot(gst(g.s))}${d}/${g.s.length} →</span></button>`}).join('')
+ ||`<p class="hint">${c.n?(side!='a'?'Nada por mostrar deste lado da rua.':'Está tudo feito nesta rua.'):'Não há números de porta conhecidos nesta rua. Usa “+ Casa” ou toca num prédio.'}</p>`)+(c.n?'<p class="hint">Falta uma casa? Toca no prédio dela no mapa.</p>':'')}
 function vDoor(){const r=Z[sel],ss=SL[sel].filter(s=>eq(s.num,door));VS=ss.slice();const d=ss.filter(isDone).length;
- return `<button class="back" id="bk2">← ${E(ab(r))}</button>`+route(E(ab(r)),'Nº '+E(door))+kv('Frações',ss.length)+kv('Feitas',`${d} de ${ss.length}`)+
+ return `<button class="back" id="bk2">← ${E(ab(r))}</button>`+route(E(ab(r)),'Nº '+E(dl(door)))+kv('Frações',ss.length)+kv('Feitas',`${d} de ${ss.length}`)+
  `<div class="acts"><button class="pri" id="addf">+ Fração</button><button id="nav2">Navegar ↗</button></div>`+
- ss.map((s,j)=>`<button class="row" data-s="${j}"><span class="n">${E(s.frac||'—')}</span><span class="t">${who(s)}</span>${stl(s)}</button>`).join('')}
+ ss.map((s,j)=>srow(s,j,E(s.frac||'—'))).join('')}
+function vVoltar(){const L=[];Z.forEach((r,i)=>{for(const s of SL[i])if(sk(s)=='aus')L.push(s)});VS=L;
+ if(!L.length)return route('Revisitar','Ninguém em casa')+'<p class="hint">Não há casas para voltar. As portas marcadas com “Ninguém em casa” aparecem aqui, por rua.</p>';
+ let o='',last=-1;L.forEach((s,j)=>{if(s.z!==last){o+=`<p class="sec">${E(ab(Z[s.z]))}</p>`;last=s.z}o+=srow(s,j,nlab(s))});
+ return route('Revisitar',L.length+' casa'+(L.length==1?'':'s'))+'<p class="hint">Casas com ninguém em casa. Toca em “Ninguém” para registar mais uma tentativa, ou em ✓ quando fizeres a visita.</p>'+o}
 function render(){if(!Z.length)return;SL=Z.map((r,i)=>slots(i));marks();fsBar();
  const list=sel==null&&(tab=='ruas'||tab=='pessoas');$('sb').hidden=!list;if(list)$('q').placeholder=tab=='ruas'?'Procurar rua ou código postal':'Procurar nome, número ou nota';
  for(const b of $('nav').children)b.setAttribute('aria-current',sel==null&&b.dataset.tab==tab);
- $('sh').innerHTML=sel!=null?(door!=null?vDoor():vStreet()):tab=='ruas'?vRuas():tab=='pessoas'?vPessoas():tab=='menu'?vMenu():vHome()}
+ $('sh').innerHTML=sel!=null?(door!=null?vDoor():vStreet()):tab=='ruas'?vRuas():tab=='pessoas'?vPessoas():tab=='menu'?vMenu():tab=='voltar'?vVoltar():vHome()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;sel=null;door=null;$('q').value='';hil();render();$('sheet').scrollTop=0});
 $('sh').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.r!=null)pick(+t.dataset.r,true);
+ if(t.dataset.q){const s=VS[+t.dataset.s];if(s)qset(s,t.dataset.q)}
+ else if(t.dataset.side){side=t.dataset.side;render()}
+ else if(t.dataset.r!=null)pick(+t.dataset.r,true);
  else if(t.dataset.s!=null){const s=VS[+t.dataset.s];if(s)openSlot(s)}
  else if(t.dataset.d!=null){door=t.dataset.d;fly(sel,door);render();$('sheet').scrollTop=0}
  else if(t.dataset.h!=null){const h=H.find(x=>x.id==t.dataset.h);if(h)form(h)}
@@ -323,18 +353,24 @@ $('q').addEventListener('input',render);
 /* formulário */
 $('fst').innerHTML=ST.map(s=>`<input type="radio" name="e" id="e-${s[0]}" value="${s[0]}"><label for="e-${s[0]}">${dot(s[0])}${s[1]}</label>`).join('');
 const frm=$('frm'),dlg=$('dlg');
-const openSlot=s=>form(s.h,{s:KEY(Z[sel]),num:s.num,frac:s.frac});
+const openSlot=s=>form(s.h,{s:KEY(Z[s.z??sel]),num:s.num,frac:s.frac});
+function qset(s,e){const prev=s.h?{...s.h}:null,t=Date.now();
+ const h=prev?{...prev}:{id:nid(),s:KEY(Z[s.z]),num:s.num,frac:s.frac||'',nomes:'',notas:''};
+ h.e=e;h.d=t;h.v=[...(h.v||[]),{e,t}].slice(-20);put(h);
+ toast(SM[e][1]+' · '+(dl(s.num)||'s/n')+(s.frac?' '+s.frac:''),()=>prev?put(prev):rm(h,true))}
 function form(h,pre){cur=h?{...h}:{id:nid(),s:pre.s,num:pre.num||'',frac:pre.frac||'',nomes:'',notas:'',e:'por',...(pre.x!=null?{x:pre.x,y:pre.y}:{})};
  $('frw').hidden=!!h;if(!h)$('frua').innerHTML=Z.map(r=>`<option${KEY(r)==cur.s?' selected':''}>${E(KEY(r))}</option>`).join('');
  const r=Z[ZK[cur.s]];$('ft').textContent=(h||cur.num)?(r?ab(r):cur.s)+(cur.num?', '+cur.num:'')+(cur.frac?' · '+cur.frac:''):'Nova casa';
  frm.num.value=cur.num||'';frm.frac.value=cur.frac||'';frm.nomes.value=cur.nomes||'';frm.notas.value=cur.notas||'';
- frm.querySelector(`#e-${SM[cur.e]?cur.e:'por'}`).checked=true;$('fdel').hidden=!h;
+ frm.querySelector(`#e-${SM[cur.e]?cur.e:'por'}`).checked=true;
+ const hv=(cur.v||[]).slice().reverse();$('fhist').innerHTML=hv.length?'Histórico'+hv.slice(0,8).map(x=>`<div>${dot(x.e)}${E(SM[x.e]?SM[x.e][1]:'')} · ${E(fdt(x.t))}</div>`).join(''):'';$('fdel').hidden=!h;
  if(!dlg.open)dlg.showModal();(cur.num?$('fnom'):$('fnum')).focus()}
 frm.addEventListener('submit',e=>{e.preventDefault();const nx=e.submitter&&e.submitter.value=='next';
  const o={...cur,s:$('frw').hidden?cur.s:$('frua').value,num:frm.num.value.trim(),frac:frm.frac.value.trim(),nomes:frm.nomes.value.trim(),notas:frm.notas.value.trim(),e:(frm.querySelector('input[name=e]:checked')||{}).value||'por'};
  if(o.e!=cur.e&&(o.e=='vis'||o.e=='aus'))o.d=Date.now();
+ if(o.e!=cur.e&&o.e!='por')o.v=[...(cur.v||[]),{e:o.e,t:Date.now()}].slice(-20);
  put(o);if(!nx){dlg.close();return}
- const i=ZK[o.s];if(i==null){dlg.close();return}const sl=SL[i],j=sl.findIndex(s=>eq(s.num,o.num)&&eq(s.frac,o.frac)),nxt=j>=0?sl[j+1]:null;
+ const i=ZK[o.s];if(i==null){dlg.close();return}const sl=SL[i],j=sl.findIndex(s=>eq(s.num,o.num)&&eq(s.frac,o.frac)),nxt=j>=0?sl.slice(j+1).find(x=>i!==sel||side=='a'||par(x.num)===(side=='p'?0:1)):null;
  if(nxt){if(sel!==i){sel=i;hil()}form(nxt.h,{s:o.s,num:nxt.num,frac:nxt.frac});toast('Guardada · '+(o.num||'s/n')+(o.frac?' '+o.frac:''))}
  else if(j<0){const n=parseInt(o.num,10);$('bsel').setAttribute('d','');form(null,{s:o.s,num:isNaN(n)?'':String(n+2)});toast('Guardada')}
  else{dlg.close();toast('Guardada · fim da rua')}});
@@ -343,7 +379,7 @@ $('fdel').onclick=()=>{const h=H.find(x=>x.id==cur.id);dlg.close();if(h)rm(h)};
 /* guardar */
 async function put(h){h.u=Date.now();const i=H.findIndex(x=>x.id==h.id);if(i<0)H.push(h);else H[i]=h;render();
  if(coll){try{await coll.doc(h.id).set(h)}catch(e){toast(e&&e.code=='quota_exceeded'?'Espaço cheio: não foi guardado':'Não foi possível guardar')}}else sv()}
-async function rm(h){H=H.filter(x=>x.id!=h.id);render();toast('Casa apagada',()=>put({...h}));
+async function rm(h,q){H=H.filter(x=>x.id!=h.id);render();if(q)$('toast').hidden=true;else toast('Casa apagada',()=>put({...h}));
  if(coll){try{await coll.doc(h.id).delete()}catch(e){toast('Não foi possível apagar')}}else sv()}
 function toast(m,fn){const t=$('toast');t.innerHTML=`<span>${E(m)}</span>`+(fn?'<button id="und">Desfazer</button>':'');undo=fn||null;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},6000)}
 $('toast').addEventListener('click',e=>{if(e.target.id=='und'&&undo){const f=undo;undo=null;$('toast').hidden=true;f()}});
@@ -351,7 +387,7 @@ function txt(is){return is.map(i=>{const r=Z[i],l=SL[i].filter(s=>s.h);return l.
 async function cp(t){if(!t||t=='[]'){toast('Ainda não há casas registadas');return}try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('Não foi possível copiar')}}
 /* cópia de segurança (versão GPS) */
 function imp(t){let v;try{v=JSON.parse(t)}catch(e){toast('Texto inválido');return}if(!Array.isArray(v)){toast('Texto inválido');return}
- let n=0;for(const h of v){if(!h||typeof h!='object'||typeof h.s!='string')continue;const o={id:String(h.id||nid()),s:h.s,num:String(h.num||''),frac:String(h.frac||''),nomes:String(h.nomes||''),notas:String(h.notas||''),e:SM[h.e]?h.e:'por',...(h.d?{d:+h.d}:{}),...(h.u?{u:+h.u}:{}),...(h.x!=null?{x:+h.x,y:+h.y}:{})};
+ let n=0;for(const h of v){if(!h||typeof h!='object'||typeof h.s!='string')continue;const o={id:String(h.id||nid()),s:h.s,num:String(h.num||''),frac:String(h.frac||''),nomes:String(h.nomes||''),notas:String(h.notas||''),e:SM[h.e]?h.e:'por',...(h.d?{d:+h.d}:{}),...(h.u?{u:+h.u}:{}),...(h.x!=null?{x:+h.x,y:+h.y}:{}),...(Array.isArray(h.v)?{v:h.v.filter(x=>x&&SM[x.e]).map(x=>({e:x.e,t:+x.t})).slice(-20)}:{})};
   const i=H.findIndex(x=>x.id==o.id);if(i<0){H.push(o);n++}else if((o.u||0)>=(H[i].u||0)){H[i]=o;n++}}
  sv();render();toast(n+' casas importadas');$('bk').close()}
 $('exf').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(H)],{type:'application/json'}));a.download='zona-vb3-'+new Date().toLocaleDateString('pt-PT').replace(/\//g,'-')+'.json';document.body.appendChild(a);a.click();a.remove()};
@@ -374,12 +410,12 @@ function startGps(){if(!navigator.geolocation){toast('Este navegador não tem GP
  if(wid==null){wid=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});const g=$('gpsb');g.hidden=false;g.innerHTML='<b>A procurar sinal…</b>';lock()}
  else if(me&&vb){const w=Math.min(vb.w,260),h=w*vb.h/vb.w;vb={x:me.p[0]-w/2,y:me.p[1]-h/2,w,h};setVB()}}
 function stopGps(keep){if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;follow=false;me=null;$('gps').setAttribute('aria-pressed','false');if(!keep)$('gpsb').hidden=true;drawMe();$('nr').innerHTML='';try{wl&&wl.release()}catch(e){}}
-if(SITE){$('ctl').insertAdjacentHTML('beforeend','<button id="gps" aria-label="A minha localização" aria-pressed="false">◎</button>');$('gps').onclick=()=>{if(wid!=null&&follow)stopGps();else startGps()};
+if(SITE){$('ctl2').insertAdjacentHTML('beforeend','<button id="gps" aria-label="A minha localização" aria-pressed="false">◎</button>');$('gps').onclick=()=>{if(wid!=null&&follow)stopGps();else startGps()};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&wid!=null)lock()})}
 /* arranque */
 fetch('map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(build).catch(()=>{$('load').textContent='Não foi possível carregar o mapa.'});
 H=ld();
-if(SITE)sync('Guardado neste telemóvel');
+if(SITE){sync(navigator.onLine===false?'Sem rede · a funcionar offline':'Guardado neste telemóvel');addEventListener('offline',()=>sync('Sem rede · a funcionar offline'));addEventListener('online',()=>sync('Guardado neste telemóvel'));if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 else{sync('A ligar à tua conta…');
 (async()=>{const to=setTimeout(()=>{if(!coll)sync('Ainda sem ligação: a guardar neste dispositivo')},12000);
  let db=null,uid=null;try{if(window.claude&&claude.use){db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null}}catch(e){}
