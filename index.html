@@ -106,7 +106,7 @@ textarea{min-height:72px;resize:vertical}
 .dot.no{background:none;border:1.5px solid var(--por)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .acts button{min-height:40px}
-dialog .acts{flex-wrap:nowrap;gap:6px}dialog .acts button{padding:0 12px;white-space:nowrap}#fcan{border-color:transparent;color:var(--mut);padding:0 6px}
+dialog .acts{flex-wrap:nowrap;gap:6px}dialog .acts button{padding:0 12px;white-space:nowrap}
 .acts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hint{font-size:13px;color:var(--mut);margin:12px 0 4px}
 .sec{font-size:12px;color:var(--mut);margin:12px 0 0;text-transform:uppercase;letter-spacing:.06em}
@@ -197,16 +197,115 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 #splash small{font:400 13px Inter,system-ui;color:var(--mut)}
 #splash.out{opacity:0;pointer-events:none}
 @keyframes bob{50%{transform:translateY(-6px)}}
+
+/* ===== acabamento ===== */
+[hidden]{display:none!important}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}
+button:active{transform:scale(.97)}
+button .i{width:18px;height:18px}
+button.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button.del{border-color:transparent;background:none;color:var(--nao);margin:0;padding:0 4px}
+.row,.row:active{justify-content:flex-start;transform:none}
+.row .r .i{width:16px;height:16px;color:var(--mut);opacity:.8}
+.row .r{gap:8px}
+/* cabeçalho */
+header{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:14px}
+header .lg{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+header .lg i{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 3px rgb(31 191 79/.25)}
+h1{font:600 14px/1.15 Inter,system-ui}
+.sync{font-size:11.5px;margin-top:1px}
+/* controlos do mapa */
+.ctl{gap:8px}
+.ctl button,.ctl .grp{width:40px;border-radius:12px}
+.ctl button{height:40px;min-height:40px;border:0;color:var(--ink)}
+.ctl .grp{display:flex;flex-direction:column;overflow:hidden}
+.ctl .grp button{border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:40px}
+.ctl .grp button+button{border-top:1px solid var(--rule)}
+.ctl .i{width:19px;height:19px}
+.ctl2{flex-direction:column}
+.ctl .v3{font:700 12px Inter,system-ui;letter-spacing:.03em}
+.ctl button[aria-pressed=true]{background:#2f7cf6;color:#fff}
+#fsc[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* títulos */
+.ttl{padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.ttl h2{font:650 20px/1.2 Inter,system-ui;letter-spacing:-.018em;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.back{display:inline-flex;gap:2px;border:0;background:none;padding:0 8px 0 0;margin:0 0 2px -5px;min-height:34px;color:var(--mut);font-size:13.5px}
+.back .i{width:18px;height:18px}
+/* percurso */
+.trip{position:relative;padding:2px 0 12px;border-bottom:1px solid var(--rule)}
+.trip div{display:flex;align-items:center;gap:12px;min-height:32px;font-size:15px}
+.trip div+div{border-top:1px solid var(--rule);margin-left:26px;padding-left:0}
+.trip div+div .tp{margin-left:-26px}
+.trip b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip em{font-style:normal;color:var(--mut)}
+.trip .tp{flex:none;width:14px;display:grid;place-items:center}
+.trip .tp.o::before{content:"";width:9px;height:9px;border-radius:50%;border:2.5px solid #2f7cf6;background:var(--bg)}
+.trip .tp.d svg{width:15px;height:15px;fill:var(--nao);stroke:none}
+.trip::before{content:"";position:absolute;left:6px;top:26px;height:12px;border-left:2px dotted var(--por)}
+/* ações */
+.acts{gap:8px;margin:14px 0 4px}
+.acts button{min-height:42px;flex:1 1 auto}
+.acts .ic1{flex:0 0 42px;padding:0}
+.acts button[aria-pressed=true],.flt button[aria-pressed=true]{background:color-mix(in srgb,var(--grn) 13%,var(--card));border-color:color-mix(in srgb,var(--grn) 55%,var(--card));color:var(--ink)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 6px}
+.flt button.chip{min-height:34px;padding:0 12px;border-radius:17px;font-size:13px}
+.seg{display:inline-flex;border:0;border-radius:11px;background:var(--soft);padding:2px;gap:2px}
+.seg button{border:0;border-radius:9px;min-height:32px;padding:0 12px;background:none;font-size:13px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(40 30 15/.16)}
+.seg.full{display:flex;width:100%}.seg.full button{flex:1}
+.trow .seg{flex:none}
+/* botões rápidos nas linhas */
+.q{min-height:36px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);font-size:13px;color:var(--ink)}
+.q.v{width:36px;padding:0}
+.q .i{width:17px;height:17px;stroke-width:2.3}
+.rw .row .r .dot{display:none}
+/* lista */
+.mb{max-width:none;height:3px;margin-top:8px}
+.kv span{color:var(--mut)}
+.sec{font-size:11.5px;font-weight:600;letter-spacing:.07em;margin:16px 0 2px}
+.near{border-color:var(--rule);background:var(--card);border-radius:14px}
+/* janelas */
+dialog{overflow:auto;padding:0;border-radius:22px}
+dialog form,dialog>h2,dialog>p,dialog>div,dialog>label{margin-left:20px;margin-right:20px}
+dialog>h2:first-child,dialog form{margin-top:18px}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+.dh h2{margin:0}
+.dh .x{width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:17px;background:var(--soft);color:var(--mut)}
+.dh .x .i{width:16px;height:16px;stroke-width:2.2}
+.dft{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--rule)}
+.dft button{min-height:46px;padding:0 8px;white-space:nowrap}
+.fdl{margin:14px 0 0;display:flex}
+dialog>.acts:last-child{margin-bottom:18px}
+.chips label{border-color:var(--rule);background:var(--card)}
+.chips input:checked+label{border-color:var(--ink);background:var(--bg)}
+:root[data-theme=dark] .chips input:checked+label{background:#2e2b27}
+/* barra de baixo */
+nav{gap:0;padding-top:6px}
+nav button{gap:3px;min-height:54px;background:none;border:0}
+nav button:active{transform:none}
+nav svg{box-sizing:content-box;width:22px;height:22px;padding:4px 14px;border-radius:14px;transition:background .2s,transform .2s}
+nav button[aria-current=true] svg{background:var(--soft);transform:none}
+nav button[aria-current=true]{font-weight:600}
+.ctl{transition:opacity .2s}
+#app.shf .ctl{opacity:0;pointer-events:none}
+.acts .vz[aria-pressed=true]{background:var(--card);border-color:var(--rule);color:var(--ink)}
+.acts .vz[aria-pressed=false]{color:var(--mut)}
+.toast{bottom:min(calc(var(--navh) + var(--sh) + 16px),calc(100dvh - var(--sat) - 120px))}
+.grab:focus-visible{outline-offset:-6px;border-radius:22px 22px 0 0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:color-mix(in srgb,var(--ink) 55%,var(--rule));box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 8%,transparent)}
+.toast button{background:none;min-height:34px;border-radius:17px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div><svg viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="12" ry="3" fill="rgb(120 92 55/.2)"/><path d="M32 4C20.4 4 11 13.2 11 24.6 11 39.8 32 56 32 56s21-16.2 21-31.4C53 13.2 43.6 4 32 4z" fill="currentColor"/><circle cx="32" cy="24.5" r="8.5" fill="#1fbf4f"/></svg>Zona VB3<small id="spl">A carregar o mapa…</small></div></div>
 <div id="app">
 <div class="mapw" id="mw"><div class="load" id="load"></div></div>
-<header class="glass"><h1>Zona VB3</h1><span id="sync" class="sync">A carregar…</span></header>
-<div class="ctl" id="ctl"><button class="glass" id="zi" aria-label="Aproximar">+</button><button class="glass" id="zo" aria-label="Afastar">−</button><button class="glass" id="zf" aria-label="Ver zona inteira">⤢</button><button class="glass" id="nb" aria-label="Apontar para norte" hidden><svg viewBox="0 0 24 24"><path d="M12 2l5 10h-10z" fill="#e5484d"/><path d="M12 22l-5-10h10z" fill="currentColor" opacity=".55"/></svg></button></div>
+<header class="glass"><span class="lg" aria-hidden="true"><i></i></span><span><h1>Zona VB3</h1><span id="sync" class="sync">A carregar…</span></span></header>
+<div class="ctl" id="ctl"><div class="grp glass"><button id="zi" aria-label="Aproximar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="Afastar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><button class="glass" id="zf" aria-label="Ver zona inteira"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></button><button class="glass" id="nb" aria-label="Apontar para norte" hidden><svg viewBox="0 0 24 24"><path d="M12 2l5 10h-10z" fill="#e5484d"/><path d="M12 22l-5-10h10z" fill="currentColor" opacity=".55"/></svg></button></div>
 <div class="gpsb glass" id="gpsb" hidden></div><div class="nvb glass" id="nvb" hidden></div><div class="gsr glass" id="gsr" role="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="gq" type="search" placeholder="Para onde?" aria-label="Para onde?" autocomplete="off" enterkeyhint="search"><button id="gqx" aria-label="Limpar" hidden>✕</button></div><div class="gres glass" id="gres" hidden></div>
 <section class="sheet" id="sheet" aria-live="polite"><button class="grab" id="grab" aria-label="Arrastar para mostrar mais ou menos da lista"><i></i></button><div class="sbody" id="sbody"><div id="nr"></div><div id="sb" hidden><input id="q" type="search" placeholder="Procurar" aria-label="Procurar"></div><div id="sh"></div></div></section>
-<div class="ctl ctl2" id="ctl2"><button class="glass" id="fsc" aria-label="Mapa em ecrã inteiro" aria-pressed="false">⛶</button><button class="glass v3" id="v3" aria-label="Mudar entre vista 2D e 3D">3D</button></div>
+<div class="ctl ctl2" id="ctl2"><button class="glass v3" id="v3" aria-label="Mudar entre vista 2D e 3D">3D</button><button class="glass" id="fsc" aria-label="Mapa em ecrã inteiro" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button></div>
 <div class="fsb glass" id="fsb"></div>
 <nav id="nav">
 <button data-tab="home" aria-current="true" aria-label="Resumo"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>Resumo</button>
@@ -217,13 +316,13 @@ dialog h2{font:600 18px/1.25 Inter,system-ui;margin:0 0 4px}
 </nav>
 </div>
 <dialog id="dlg"><form id="frm">
-<h2 id="ft">Casa</h2>
+<div class="dh"><h2 id="ft">Casa</h2><button type="button" class="x" id="fcan" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <label class="fld" id="frw">Rua<select name="rua" id="frua"></select></label>
 <div class="two"><label class="fld">Número<input name="num" id="fnum" autocomplete="off" placeholder="ex.: 12"></label><label class="fld">Andar / porta<input name="frac" autocomplete="off" placeholder="ex.: 2 ESQ"></label></div>
 <p class="fld" style="margin-bottom:0">Estado</p><div class="chips" id="fst"></div>
 <label class="fld">Quem mora<textarea name="nomes" id="fnom" placeholder="Um nome por linha"></textarea></label>
 <label class="fld">Notas<textarea name="notas" placeholder="Ex.: voltar ao fim da tarde"></textarea></label>
-<div class="hist" id="fhist"></div><div class="acts"><button class="pri" value="save">Guardar</button><button value="next">Guardar e seguinte</button><button type="button" id="fcan">Cancelar</button><button type="button" id="fdel" class="del">Apagar</button></div>
+<div class="hist" id="fhist"></div><div class="fdl"><button type="button" id="fdel" class="del">Apagar esta casa</button></div><div class="dft"><button value="next">Guardar e seguinte</button><button class="pri" value="save">Guardar</button></div>
 </form></dialog>
 <dialog id="ins"><h2>Instalar a app</h2><div id="inst"></div><div class="acts"><button class="pri" id="insc">Fechar</button></div></dialog>
 <dialog id="bk"><h2>Cópia de segurança</h2><p class="hint">Os registos ficam só neste telemóvel. Exporta de vez em quando e guarda o ficheiro.</p>
@@ -253,7 +352,7 @@ const nc=(a,b)=>String(a||'').localeCompare(String(b||''),'pt',{numeric:true});
 const cmp=(a,b)=>nc(a.s,b.s)||nc(a.num,b.num)||nc(a.frac,b.frac);
 const nz=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
 const eq=(a,b)=>nz(a)==nz(b);
-const IC={o:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg>',p:'<svg viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z"/><circle cx="8" cy="6.3" r="1.6"/></svg>'};
+const IC={vo:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',vx:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',plus:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',fs:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>',fsx:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M10 14l-6.5 6.5"/></svg>',loc:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg>',ch:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>',bk:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>',ext:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>',go:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.6.3-.6 1.2.1 1.4l6.6 1.7 1.7 6.6c.2.7 1.1.7 1.4.1z"/></svg>',ok:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',cp:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',o:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg>',p:'<svg viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3z"/><circle cx="8" cy="6.3" r="1.6"/></svg>'};
 let Z=[],DOORS=[],ZK={},SL=[],H=[],BLD=[],ZP=[],B=null,MAP=null,sel=null,door=null,todo=false,side='a',tab='home',coll=null,cur=null,undo=null,tt=null,VS=[],popId=null;
 let wid=null,follow=false,me=null,wl=null,V3=true;try{V3=localStorage.getItem('vb3-vista')!='2d'}catch(e){}
 const LS='vb3-casas';
@@ -376,7 +475,7 @@ function ML(D){return new Promise((ok,fail)=>{
   const labs=[
    {id:'o-rname',type:'symbol',source:'ofm','source-layer':'transportation_name',minzoom:14,layout:{'text-field':['get','name'],'text-font':['regular'],'text-size':['interpolate',['linear'],['zoom'],14,10,19,13],'symbol-placement':'line','text-max-angle':30,'text-padding':8,'symbol-spacing':300},paint:{'text-color':P.lab,'text-halo-color':P.halo,'text-halo-width':1.4}},
    {id:'o-place',type:'symbol',source:'ofm','source-layer':'place',filter:['match',['get','class'],['city','town','village','suburb'],true,false],layout:{'text-field':['get','name'],'text-font':['medium'],'text-size':['match',['get','class'],'city',16,'town',14,12],'text-padding':10},paint:{'text-color':P.pinPt,'text-halo-color':P.halo,'text-halo-width':1.6}}];
-  style.layers.splice(style.layers.findIndex(l=>l.id=='green'),0,...base);style.layers.splice(style.layers.findIndex(l=>l.id=='lab')+1,0,...labs)}
+  style.layers.splice(style.layers.findIndex(l=>l.id=='green'),0,...base);style.layers.splice(style.layers.findIndex(l=>l.id=='lab')+1,0,...labs);for(const l of style.layers)if(l.id=='green')l.layout={...(l.layout||{}),visibility:'none'}}
  let map;try{map=new maplibregl.Map({container:el,style,bounds:[sw,ne],fitBoundsOptions:{padding:20},maxBounds:SITE?[[-32,32],[-5.5,43]]:[[sw[0]-.03,sw[1]-.02],[ne[0]+.03,ne[1]+.02]],minZoom:SITE?5:13,maxZoom:20,pitch:v3?45:0,maxPitch:v3?75:0,attributionControl:false,fadeDuration:180,canvasContextAttributes:{antialias:true}})}catch(e){fail(e);return}
  const pin=(fill,stroke)=>{const c=document.createElement('canvas');c.width=48;c.height=40;const x=c.getContext('2d');x.beginPath();x.roundRect(3,3,42,34,16);x.fillStyle=fill;x.fill();x.lineWidth=3;x.strokeStyle=stroke;x.stroke();return x.getImageData(0,0,48,40)};
  const pins=()=>{const m={por:[P.pinP,P.pinB],vis:['#1fbf4f','#fff'],aus:['#e9a23b','#fff'],nao:['#e5484d','#fff']};for(const[k,[f,s]]of Object.entries(m)){const id='pin-'+k,img=pin(f,s);if(map.hasImage(id))map.updateImage(id,img);else map.addImage(id,img,{pixelRatio:2,stretchX:[[18,30]],stretchY:[[18,22]],content:[12,8,36,32]})}};
@@ -531,7 +630,7 @@ const sheet=$('sheet'),sbody=$('sbody'),top0=()=>{sbody.scrollTop=0};
 const desk=()=>matchMedia('(min-width:900px)').matches,navH=()=>$('nav').offsetHeight||72,fsOn=()=>$('app').classList.contains('fs');
 let snap='half',shPx=0;
 function snaps(){const h=innerHeight-navH(),st=parseFloat(getComputedStyle(root).getPropertyValue('--sat'))||0;return{peek:96,half:Math.round(h*.46),full:Math.max(220,Math.round(h-70-st))}}
-function applySh(px){shPx=px;root.style.setProperty('--sh',px+'px');root.style.setProperty('--navh',navH()+'px')}
+function applySh(px){shPx=px;document.getElementById('app')?.classList.toggle('shf',px>innerHeight*.62);root.style.setProperty('--sh',px+'px');root.style.setProperty('--navh',navH()+'px')}
 function padMap(){if(!MAP)return;if(fsOn())MAP.pad(0,0);else if(desk())MAP.pad(0,424);else MAP.pad(shPx+navH(),0)}
 function setSnap(s){snap=s;if(desk()){root.style.setProperty('--sh','0px');root.style.setProperty('--navh',navH()+'px');padMap();return}applySh(snaps()[s]);padMap()}
 const grow=()=>{if(snap=='peek')setSnap('half')};
@@ -554,7 +653,7 @@ function fsBar(){const f=$('fsb');if(!Z.length)return;const n=me?nearDoor():null
  if(n){f.innerHTML=`<span>Estás junto a <b>${E(ab(Z[n[0]]))}, ${E(dl(n[1]))}</b></span><button class="pri" data-fo="${n[0]}" data-fn="${E(n[1])}">Abrir</button>`;return}
  if(sel!=null){const c=cnt(sel);f.innerHTML=`<span><b>${E(ab(Z[sel]))}</b> <small>· ${c.vis+c.nao} de ${c.n} feitas</small></span><button class="pri" id="fsl">Lista</button>`;return}
  f.innerHTML=''}
-const setFs=on=>{$('app').classList.toggle('fs',on);$('fsc').setAttribute('aria-pressed',on);$('fsc').textContent=on?'✕':'⛶';$('fsc').setAttribute('aria-label',on?'Sair do ecrã inteiro':'Mapa em ecrã inteiro');
+const setFs=on=>{$('app').classList.toggle('fs',on);$('fsc').setAttribute('aria-pressed',on);$('fsc').innerHTML=on?IC.fsx:IC.fs;$('fsc').setAttribute('aria-label',on?'Sair do ecrã inteiro':'Mapa em ecrã inteiro');
  try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}catch(e){}fsBar();padMap()};
 $('fsc').onclick=()=>setFs(!fsOn());
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn())setFs(false)});
@@ -573,10 +672,11 @@ const stl=s=>`<span class="r">${dot(sk(s))}${SM[sk(s)][1]}${s.h&&s.h.d?' · '+E(
 const tent=h=>{const v=(h&&h.v||[]).filter(x=>x.e=='aus');return v.length?`<small>${v.length} tentativa${v.length==1?'':'s'} · última ${E(fdt(v[v.length-1].t))}</small>`:''};
 const who=s=>s.h?`${E(nm(s.h)||'Sem nome')}${s.h.notas?`<small>${E(s.h.notas)}</small>`:''}${sk(s)=='aus'?tent(s.h):''}`:'<small>Toca para registar</small>';
 const sid=s=>s.z+'|'+s.num+'|'+s.frac;
-const qb=(j,s)=>{const p=popId==sid(s);return `<span class="qk"><button class="q a${p&&sk(s)=='aus'?' pop':''}" data-q="aus" data-s="${j}" aria-label="Ninguém em casa" aria-pressed="${sk(s)=='aus'}">Ninguém</button><button class="q v${p&&sk(s)=='vis'?' pop':''}" data-q="vis" data-s="${j}" aria-label="Visitado" aria-pressed="${sk(s)=='vis'}">✓</button></span>`};
+const qb=(j,s)=>{const p=popId==sid(s);return `<span class="qk"><button class="q a${p&&sk(s)=='aus'?' pop':''}" data-q="aus" data-s="${j}" aria-label="Ninguém em casa" aria-pressed="${sk(s)=='aus'}">Ninguém</button><button class="q v${p&&sk(s)=='vis'?' pop':''}" data-q="vis" data-s="${j}" aria-label="Visitado" aria-pressed="${sk(s)=='vis'}">${IC.ok}</button></span>`};
 const srow=(s,j,n)=>`<div class="rw"><button class="row" data-s="${j}"><span class="n">${n}</span><span class="t">${who(s)}</span><span class="r">${dot(sk(s))}</span></button>${qb(j,s)}</div>`;
 const nlab=s=>`${E(dl(s.num)||'s/n')}${s.frac?`<small>${E(s.frac)}</small>`:''}`;
-const route=(a,b)=>`<div class="route"><span>${IC.o}${a}</span><i></i><span>${IC.p}${b}</span></div>`;
+const route=(a,b)=>`<div class="ttl"><h2>${a}</h2>${b?`<p>${b}</p>`:''}</div>`;
+const trip=(a,b)=>`<div class="trip"><div><span class="tp o"></span><b>${a}</b></div><div><span class="tp d">${IC.p}</span><b>${b}</b></div></div>`;
 const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 const pct=(a,n)=>n?Math.round(a/n*1000)/10:0;
 const bar=c=>`<div class="bar" role="img" aria-label="${c.vis+c.nao} de ${c.n} feitas"><i style="width:${pct(c.vis,c.n)}%;background:var(--vis)"></i><i style="width:${pct(c.nao,c.n)}%;background:var(--nao)"></i><i style="width:${pct(c.aus,c.n)}%;background:var(--aus)"></i></div>`;
@@ -584,37 +684,38 @@ const legend=c=>`<div class="legend"><span>${dot('vis')}Visitadas <b>${c.vis}</b
 const prog=(c,lbl)=>`<div class="prog"><div class="top"><span class="big">${c.n?Math.round((c.vis+c.nao)/c.n*100):0}%<small>${lbl}</small></span><span class="r" style="color:var(--mut);font-size:13px">${c.vis+c.nao} de ${c.n}</span></div>${bar(c)}${legend(c)}</div>`;
 function tot(){const c={n:0,vis:0,aus:0,nao:0,por:0};Z.forEach((r,i)=>{const x=cnt(i);for(const k in c)c[k]+=x[k]});return c}
 function vHome(){const c=tot(),ts=Z.map((r,i)=>[r,i,cnt(i)]).filter(([,,c])=>c.n&&c.por).sort((a,b)=>b[2].por-a[2].por)[0];
- return route('Zona VB3','Valbom')+prog(c,'feito')+kv('Ruas',`${Z.length} · ${Z.filter((r,i)=>pcOf(i)=='done').length} completas`)+
- (ts?`<button class="row" data-r="${ts[1]}"><span class="t">Mais por fazer<small>${E(KEY(ts[0]))} · ${ts[2].por} portas</small></span><span class="r">Abrir →</span></button>`:'')+
- (SITE&&!STANDALONE&&!insHide?`<div class="near"><span><b>Instala a app</b> para a abrires do ecrã principal, mesmo sem rede.</span><button class="pri" id="ins2">Instalar</button><button id="ins3" aria-label="Agora não">✕</button></div>`:'')+'<p class="hint">Toca numa rua no mapa para ver as portas. Para juntar uma casa que falta, toca no prédio dela. Arrasta a barra no topo deste painel para ver mais ou menos.</p>'}
+ return route('Resumo','Zona VB3 · Valbom, Gondomar')+prog(c,'feito')+kv('Ruas',`${Z.length} · ${Z.filter((r,i)=>pcOf(i)=='done').length} completas`)+
+ (ts?`<button class="row" data-r="${ts[1]}"><span class="t">Mais por fazer<small>${E(KEY(ts[0]))} · ${ts[2].por} portas</small></span><span class="r">${IC.ch}</span></button>`:'')+
+ (SITE&&!STANDALONE&&!insHide?`<div class="near"><span><b>Instala a app</b> para a abrires do ecrã principal, mesmo sem rede.</span><button class="pri" id="ins2">Instalar</button><button id="ins3" class="ic1" aria-label="Agora não">✕</button></div>`:'')+'<p class="hint">Toca numa rua no mapa para ver as portas. Para juntar uma casa que falta, toca no prédio dela. Arrasta a barra no topo deste painel para ver mais ou menos.</p>'}
 function vRuas(){const q=nz($('q').value);const rs=Z.map((r,i)=>[r,i]).filter(([r])=>!q||nz(KEY(r)+' '+r.cp).includes(q));
- return rs.map(([r,i])=>{const c=cnt(i);return `<button class="row" data-r="${i}"><span class="t">${E(KEY(r))}<small>${E(r.cp)} · ${c.n} porta${c.n==1?'':'s'}</small>${c.n?`<span class="mb"><i style="width:${pct(c.vis+c.nao,c.n)}%"></i></span>`:''}</span><span class="r">${c.n?`${c.vis+c.nao}/${c.n}`:'—'} →</span></button>`}).join('')||'<p class="hint">Nenhuma rua encontrada.</p>'}
+ return rs.map(([r,i])=>{const c=cnt(i);return `<button class="row" data-r="${i}"><span class="t">${E(KEY(r))}<small>${E(r.cp)} · ${c.n} porta${c.n==1?'':'s'}</small>${c.n?`<span class="mb"><i style="width:${pct(c.vis+c.nao,c.n)}%"></i></span>`:''}</span><span class="r">${c.n?`${c.vis+c.nao}/${c.n}`:'—'}${IC.ch}</span></button>`}).join('')||'<p class="hint">Nenhuma rua encontrada.</p>'}
 function vPessoas(){const q=nz($('q').value);if(!H.length)return '<p class="hint">Ainda não há casas registadas. Escolhe uma rua e toca numa porta.</p>';
  const m=H.filter(h=>!q||nz([h.s,h.num,h.frac,h.nomes,h.notas].join(' ')).includes(q)).sort(cmp);
  return `<p class="sec">${m.length} casa${m.length==1?'':'s'}</p>`+m.slice(0,200).map(h=>`<button class="row" data-h="${E(h.id)}"><span class="n">${E(dl(h.num)||'s/n')}${h.frac?`<small>${E(h.frac)}</small>`:''}</span><span class="t">${E(nm(h)||'Sem nome')}<small>${E(h.s)}</small></span>${stl({h})}</button>`).join('')}
-function vMenu(){return route('Zona VB3','Opções')+
+function vMenu(){return route('Opções','Zona VB3')+
  `<div class="trow"><span>Aparência</span><span class="seg" role="group" aria-label="Aparência">${[['auto','Auto'],['light','Claro'],['dark','Escuro']].map(([k,l])=>`<button data-tm="${k}" aria-pressed="${TM==k}">${l}</button>`).join('')}</span></div>`+
- `<button class="row" id="cpa"><span class="t">Copiar lista em texto<small>Todas as casas registadas, para enviar por mensagem</small></span><span class="r">→</span></button>`+
- (SITE?`<button class="row" id="bko"><span class="t">Cópia de segurança<small>Descarregar, copiar ou importar registos</small></span><span class="r">→</span></button>`:`<button class="row" id="exj"><span class="t">Exportar dados<small>Copia os registos para importar na versão com GPS</small></span><span class="r">→</span></button>`)+
- (SITE?(STANDALONE?'':`<button class="row" id="ins1"><span class="t">Instalar app<small>Ícone no ecrã principal, abre em ecrã inteiro e funciona sem rede</small></span><span class="r">→</span></button>`):`<a class="row" href="https://d942554-sudo.github.io/zona-vb3/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="t">Instalar no telemóvel<small>Abre a versão com GPS, que se instala como app. Os registos não passam sozinhos: usa “Exportar dados”.</small></span><span class="r">↗</span></a>`)+
- `<button class="row" id="fit"><span class="t">Ver a zona inteira</span><span class="r">→</span></button>`+
+ `<button class="row" id="cpa"><span class="t">Copiar lista em texto<small>Todas as casas registadas, para enviar por mensagem</small></span><span class="r">${IC.ch}</span></button>`+
+ (SITE?`<button class="row" id="bko"><span class="t">Cópia de segurança<small>Descarregar, copiar ou importar registos</small></span><span class="r">${IC.ch}</span></button>`:`<button class="row" id="exj"><span class="t">Exportar dados<small>Copia os registos para importar na versão com GPS</small></span><span class="r">${IC.ch}</span></button>`)+
+ (SITE?(STANDALONE?'':`<button class="row" id="ins1"><span class="t">Instalar app<small>Ícone no ecrã principal, abre em ecrã inteiro e funciona sem rede</small></span><span class="r">${IC.ch}</span></button>`):`<a class="row" href="https://d942554-sudo.github.io/zona-vb3/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="t">Instalar no telemóvel<small>Abre a versão com GPS, que se instala como app. Os registos não passam sozinhos: usa “Exportar dados”.</small></span><span class="r">${IC.ext}</span></a>`)+
+ `<button class="row" id="fit"><span class="t">Ver a zona inteira</span><span class="r">${IC.ch}</span></button>`+
  `<p class="note">${E($('sync').textContent)}. Mapa e números de porta: © colaboradores do OpenStreetMap, Overture Maps. Motor do mapa: MapLibre.${SITE?' Mapa do país: OpenFreeMap. Pesquisa: Photon. Rotas: FOSSGIS/OSRM.':''}</p>`}
 function vStreet(){const r=Z[sel],c=cnt(sel),groups=[];for(const s of SL[sel]){const g=groups[groups.length-1];if(g&&eq(g.n,s.num))g.s.push(s);else groups.push({n:s.num,s:[s]})}
  const both=groups.some(g=>par(g.n)===0)&&groups.some(g=>par(g.n)===1);if(!both)side='a';
  const gs=groups.filter(g=>(!todo||g.s.some(s=>!isDone(s)))&&(side=='a'||par(g.n)===(side=='p'?0:1)));VS=[];
- return `<button class="back" id="bk1">← Voltar</button>`+route(E(ab(r)),E(r.cp))+(c.n?prog(c,'desta rua'):'')+kv('Fogos · aptos',`${r.f??'—'} · ${r.a??'—'}${r.p!=null?' ('+String(r.p).replace('.',',')+'%)':''}`)+
- `<div class="acts"><button class="pri" id="add">+ Casa</button>${c.n?`<button id="td" aria-pressed="${todo}">Só por fazer</button>`:''}<button class="bl" id="go1">Ir para aqui</button><button id="nav1">Google Maps ↗</button>${c.reg?'<button id="cps">Copiar</button>':''}${both?`<span class="seg" role="group" aria-label="Lado da rua">${[['a','Todos'],['p','Pares'],['i','Ímpares']].map(([k,l])=>`<button data-side="${k}" aria-pressed="${side==k}">${l}</button>`).join('')}</span>`:''}</div>`+
+ return `<button class="back" id="bk1">${IC.bk}Ruas</button>`+route(E(ab(r)),'Código postal '+E(r.cp))+(c.n?prog(c,'desta rua'):'')+kv('Fogos · aptos',`${r.f??'—'} · ${r.a??'—'}${r.p!=null?' ('+String(r.p).replace('.',',')+'%)':''}`)+
+ `<div class="acts"><button class="pri" id="add">${IC.plus}Casa</button><button class="bl" id="go1">${IC.go}Ir para aqui</button><button class="ic1" id="nav1" aria-label="Abrir no Google Maps" title="Abrir no Google Maps">${IC.ext}</button>${c.reg?`<button class="ic1" id="cps" aria-label="Copiar lista da rua">${IC.cp}</button>`:''}</div>`+
+ (c.n||both?`<div class="flt">${c.n?`<button class="chip" id="td" aria-pressed="${todo}">Só por fazer</button>`:'<span></span>'}${both?`<span class="seg" role="group" aria-label="Lado da rua">${[['a','Todos'],['p','Pares'],['i','Ímpares']].map(([k,l])=>`<button data-side="${k}" aria-pressed="${side==k}">${l}</button>`).join('')}</span>`:''}</div>`:'')+
  (gs.map(g=>{if(g.s.length==1){const s=g.s[0];VS.push(s);return srow(s,VS.length-1,nlab(s))}
-  const d=g.s.filter(isDone).length;return `<button class="row" data-d="${E(g.n)}"><span class="n">${E(dl(g.n))}<small>prédio</small></span><span class="t">${g.s.length} frações<small>${g.s.filter(s=>s.h).length} registadas</small></span><span class="r">${dot(gst(g.s))}${d}/${g.s.length} →</span></button>`}).join('')
- ||`<p class="hint">${c.n?(side!='a'?'Nada por mostrar deste lado da rua.':'Está tudo feito nesta rua.'):'Não há números de porta conhecidos nesta rua. Usa “+ Casa” ou toca num prédio.'}</p>`)+(c.n?'<p class="hint">Falta uma casa? Toca no prédio dela no mapa.</p>':'')}
+  const d=g.s.filter(isDone).length;return `<button class="row" data-d="${E(g.n)}"><span class="n">${E(dl(g.n))}<small>prédio</small></span><span class="t">${g.s.length} frações<small>${g.s.filter(s=>s.h).length} registadas</small></span><span class="r">${dot(gst(g.s))}${d}/${g.s.length}${IC.ch}</span></button>`}).join('')
+ ||`<p class="hint">${c.n?(side!='a'?'Nada por mostrar deste lado da rua.':'Está tudo feito nesta rua.'):'Não há números de porta conhecidos nesta rua. Usa “Casa” ou toca num prédio.'}</p>`)+(c.n?'<p class="hint">Falta uma casa? Toca no prédio dela no mapa.</p>':'')}
 function vDoor(){const r=Z[sel],ss=SL[sel].filter(s=>eq(s.num,door));VS=ss.slice();const c={n:ss.length,vis:0,aus:0,nao:0,por:0};for(const s of ss)c[sk(s)]++;
- return `<button class="back" id="bk2">← ${E(ab(r))}</button>`+route(E(ab(r)),'Nº '+E(dl(door)))+prog(c,'do prédio')+
- `<div class="acts"><button class="pri" id="addf">+ Fração</button><button class="bl" id="go2">Ir para aqui</button><button id="nav2">Google Maps ↗</button></div>`+
+ return `<button class="back" id="bk2">${IC.bk}${E(ab(r))}</button>`+route('Nº '+E(dl(door)),E(ab(r))+' · prédio')+prog(c,'do prédio')+
+ `<div class="acts"><button class="pri" id="addf">${IC.plus}Fração</button><button class="bl" id="go2">${IC.go}Ir para aqui</button><button class="ic1" id="nav2" aria-label="Abrir no Google Maps" title="Abrir no Google Maps">${IC.ext}</button></div>`+
  ss.map((s,j)=>srow(s,j,E(s.frac||'—'))).join('')}
 function vVoltar(){const L=[];Z.forEach((r,i)=>{for(const s of SL[i])if(sk(s)=='aus')L.push(s)});VS=L;
  if(!L.length)return route('Revisitar','Ninguém em casa')+'<p class="hint">Não há casas para voltar. As portas marcadas com “Ninguém em casa” aparecem aqui, por rua.</p>';
  let o='',last=-1;L.forEach((s,j)=>{if(s.z!==last){o+=`<p class="sec">${E(ab(Z[s.z]))}</p>`;last=s.z}o+=srow(s,j,nlab(s))});
- return route('Revisitar',L.length+' casa'+(L.length==1?'':'s'))+'<p class="hint">Casas com ninguém em casa. Toca em “Ninguém” para registar mais uma tentativa, ou em ✓ quando fizeres a visita.</p>'+o}
+ return route('Revisitar',L.length+' casa'+(L.length==1?'':'s')+' sem ninguém')+'<p class="hint">Casas com ninguém em casa. Toca em “Ninguém” para registar mais uma tentativa, ou em ✓ quando fizeres a visita.</p>'+o}
 function render(){if(!Z.length)return;SL=Z.map((r,i)=>slots(i));
  if(MAP){MAP.progress(Z.map((r,i)=>pcOf(i)));MAP.setDoors(doorList())}fsBar();
  const gm=gpsM();$('app').classList.toggle('gpsm',gm);if(MAP&&MAP._gm!==gm){MAP._gm=gm;MAP.gmode(gm)}if(!gm)$('gres').hidden=true;gqSync();
@@ -784,30 +885,30 @@ function nearestTodo(){const o=orig();if(!o)return null;let b=null,bd=Infinity;Z
 function vGps(){const o=orig(),r=NV.r;
  if(NV.pk)return `<div class="near" style="border-color:#2f7cf6"><span>Toca no mapa para escolher ${NV.pk=='o'?'a partida':'o destino'}.</span><button id="nvx">Cancelar</button></div>`;
  if(NV.arr){const a=NV.arr;return `<div class="stat"><div class="big2">Chegaste</div><p>${E(a.l)}${a.sub?' · '+E(a.sub):''}</p></div><div class="acts">${a.z!=null&&a.n!=null?'<button class="pri" id="nvdoor">Abrir porta</button>':''}<button id="nvc">Fechar</button></div>`}
- let h=route(E(oLab()),E(NV.d?NV.d.l:'Destino?'));
+ let h=trip(NV.o||me?E(oLab()):'<em>Escolhe a partida</em>',NV.d?E(NV.d.l):'<em>Escolhe o destino</em>');
  if(NV.d){
   h+=modeSeg();if(NV.busy)h+='<p class="hint">A calcular o percurso…</p>';else if(r)h+=`<div class="stat"><div class="big2">${mins(r.tot)} min<small>${fm(r.tot)} ${r.web&&NV.mode=='carro'?'de carro':'a pé'}</small></div><p>Chegada às ${eta(r.tot)}${NV.d.sub?' · '+E(NV.d.sub):''}</p></div>`;
   else if(!NV.busy)h+=`<p class="hint">${o?'Sem caminho calculado.':'Falta a partida. '+(SITE?'Liga o GPS ou escolhe a partida no mapa.':'Escolhe a partida no mapa (o GPS só funciona na versão instalada).')}</p>`;
-  h+=`<div class="acts">${SITE&&r?(NV.on?'<button class="pri" id="nve">Terminar</button>':'<button class="pri bl" id="nvs">Iniciar</button>'):''}${!SITE||!me||NV.o?`<button id="nvo">${NV.o?'Mudar partida':'Escolher partida'}</button>`:''}${NV.o&&SITE?'<button id="nvoc">Partir daqui (GPS)</button>':''}${SITE&&!me?'<button id="nvg">Ligar GPS</button>':''}${SITE?`<button id="nvv" aria-pressed="${NV.voz}">Voz ${NV.voz?'ligada':'desligada'}</button>`:''}</div>`;
+  h+=`<div class="acts">${SITE&&r?(NV.on?'<button class="pri" id="nve">Terminar</button>':'<button class="pri bl" id="nvs">Iniciar</button>'):''}${!SITE||!me||NV.o?`<button id="nvo">${NV.o?'Mudar partida':'Escolher partida'}</button>`:''}${NV.o&&SITE?'<button id="nvoc">Partir daqui (GPS)</button>':''}${SITE&&!me?'<button id="nvg">Ligar GPS</button>':''}${SITE?`<button class="ic1 vz" id="nvv" aria-pressed="${NV.voz}" aria-label="${NV.voz?'Desligar voz':'Ligar voz'}" title="${NV.voz?'Voz ligada':'Voz desligada'}">${NV.voz?IC.vo:IC.vx}</button>`:''}</div>`;
   if(r){const at=NV.on&&NV.prog!=null?NV.prog:-1;h+='<p class="gl">Indicações</p><ol class="nst">'+r.steps.map((s,k)=>{const nx=r.steps[k+1],now=at>=0&&s.c<=at+3&&(!nx||nx.c>at+3);return `<li class="${now?'now':''}"><span class="ic">${s.ic}</span><span class="t">${E(s.tx)}</span><span class="d">${s.len?fm(s.len):''}</span></li>`}).join('')+'</ol>'}
   if(!SITE)h+='<p class="hint">Aqui vês o percurso a pé dentro da zona. O GPS em tempo real, de carro ou a pé, para todo o país, está na versão instalada (Mais → Instalar no telemóvel).</p>';
   return h}
  return h+modeSeg()+
-  `<button class="row" id="nvp"><span class="t">Escolher destino no mapa<small>Toca num sítio do mapa</small></span><span class="r">→</span></button>`+
-  `<button class="row" id="nvo"><span class="t">${NV.o?'Mudar partida':'Escolher partida no mapa'}<small>${E(NV.o?NV.o.l:(me?'Agora: a tua localização (GPS)':(SITE?'Ou liga o GPS para partir de onde estás':'O GPS só funciona na versão instalada')))}</small></span><span class="r">→</span></button>`+
-  (SITE&&!me?`<button class="row" id="nvg"><span class="t">Ligar GPS<small>Partir de onde estás e seguir o percurso em tempo real</small></span><span class="r">◎</span></button>`:'')+
+  `<button class="row" id="nvp"><span class="t">Escolher destino no mapa<small>Toca num sítio do mapa</small></span><span class="r">${IC.ch}</span></button>`+
+  `<button class="row" id="nvo"><span class="t">${NV.o?'Mudar partida':'Escolher partida no mapa'}<small>${E(NV.o?NV.o.l:(me?'Agora: a tua localização (GPS)':(SITE?'Ou liga o GPS para partir de onde estás':'O GPS só funciona na versão instalada')))}</small></span><span class="r">${IC.ch}</span></button>`+
+  (SITE&&!me?`<button class="row" id="nvg"><span class="t">Ligar GPS<small>Partir de onde estás e seguir o percurso em tempo real</small></span><span class="r">${IC.loc}</span></button>`:'')+
   (SITE?'<p class="hint">Escreve o destino na barra de cima: qualquer morada ou localidade de Portugal.</p>':'<p class="hint">Escreve o destino na barra de cima. Aqui as rotas são a pé e só dentro da zona; o GPS para todo o país está na versão instalada.</p>')}
 /* barra de pesquisa do GPS */
 const gpsM=()=>tab=='gps'&&sel==null;
 let REC=[];try{REC=JSON.parse(localStorage.getItem('vb3-rec')||'[]')}catch(e){}
 function gqSync(){const q=$('gq');if(document.activeElement!==q)q.value=NV.d?NV.d.l:'';$('gqx').hidden=!(q.value||NV.d)}
 function gRes(){const el=$('gres'),q=$('gq').value.trim(),o=orig();if(!gpsM()||document.activeElement!==$('gq')){el.hidden=true;return}
- let h='';NV.C=[];const row=(c,k)=>`<button class="row" data-gd="${k}"><span class="t">${E(c.l)}<small>${E(c.sub||'')}${o&&c.p?' · '+fm(Math.hypot(c.p[0]-o[0],c.p[1]-o[1])):''}</small></span><span class="r">→</span></button>`;
+ let h='';NV.C=[];const row=(c,k)=>`<button class="row" data-gd="${k}"><span class="t">${E(c.l)}<small>${E(c.sub||'')}${o&&c.p?' · '+fm(Math.hypot(c.p[0]-o[0],c.p[1]-o[1])):''}</small></span><span class="r">${IC.ch}</span></button>`;
  if(q.length>1){NV.C=cands(q);h=NV.C.map(row).join('');
   if(SITE&&q.length>2&&NV.rq!=q&&navigator.onLine!==false)h+='<p class="hint">A procurar em Portugal…</p>';
   else if(!NV.C.length)h+='<p class="hint">Nada encontrado. Experimenta uma morada, uma localidade ou “Barrosa 16”.</p>';
   if(NV.rerr&&NV.rq==q)h+='<p class="hint">A pesquisa em Portugal precisa de rede.</p>'}
- else{NV.C=REC.slice();h=(REC.length?'<p class="sec">Recentes</p>'+REC.map(row).join(''):'')+`<button class="row" id="gqp"><span class="t">Escolher no mapa<small>Toca num sítio do mapa</small></span><span class="r">→</span></button>`}
+ else{NV.C=REC.slice();h=(REC.length?'<p class="sec">Recentes</p>'+REC.map(row).join(''):'')+`<button class="row" id="gqp"><span class="t">Escolher no mapa<small>Toca num sítio do mapa</small></span><span class="r">${IC.ch}</span></button>`}
  el.innerHTML=h;el.hidden=false}
 const gq=$('gq');
 gq.addEventListener('focus',()=>{if(NV.d&&gq.value==NV.d.l)gq.select();gRes()});
@@ -820,7 +921,7 @@ $('gres').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
 $('gqx').onclick=()=>{if(NV.d&&!NV.on){NV.d=null;NV.r=null;NV.arr=null;MAP&&MAP.path(null)}gq.value='';$('gqx').hidden=true;render();gq.focus()};
 function pickRes(c){const k=JSON.stringify([c.l,c.sub]);REC=[{p:c.p,l:c.l,sub:c.sub,z:c.z,n:c.n,st:c.st},...REC.filter(x=>JSON.stringify([x.l,x.sub])!=k)].slice(0,5);try{localStorage.setItem('vb3-rec',JSON.stringify(REC))}catch(e){}
  gq.blur();$('gres').hidden=true;setDest({...c})}
-const modeSeg=()=>SITE?`<div class="trow"><span>Ir</span><span class="seg" role="group" aria-label="Meio">${[['carro','De carro'],['pe','A pé']].map(([k,l])=>`<button data-md="${k}" aria-pressed="${NV.mode==k}">${l}</button>`).join('')}</span></div>`:'';
+const modeSeg=()=>SITE?`<div class="trow" style="border:0;padding-bottom:4px"><span class="seg full" role="group" aria-label="Meio">${[['carro','De carro'],['pe','A pé']].map(([k,l])=>`<button data-md="${k}" aria-pressed="${NV.mode==k}">${l}</button>`).join('')}</span></div>`:'';
 function navClick(t){
  if(t.dataset.md){NV.mode=t.dataset.md;try{localStorage.setItem('vb3-modo',NV.mode)}catch(e){}if(NV.d)navCalc(true);render();return}
  if(t.dataset.gd!=null){const c=NV.C[+t.dataset.gd];if(c)setDest({...c})}
@@ -876,7 +977,7 @@ function startGps(){if(!navigator.geolocation){toast('Este navegador não tem GP
  if(wid==null){wid=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});const g=$('gpsb');g.hidden=false;g.innerHTML='<b>A procurar sinal…</b>';lock()}
  else if(me&&MAP)MAP.center(me.p,true,me.hd)}
 function stopGps(keep){if(NV.on)navStop(true);if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;follow=false;me=null;$('gps').setAttribute('aria-pressed','false');if(!keep)$('gpsb').hidden=true;drawMe();$('nr').innerHTML='';fsBar();try{wl&&wl.release()}catch(e){}}
-if(SITE){$('ctl2').insertAdjacentHTML('beforeend','<button class="glass" id="gps" aria-label="A minha localização" aria-pressed="false">◎</button>');$('gps').onclick=()=>{if(wid!=null&&follow)stopGps();else startGps()};
+if(SITE){$('ctl2').insertAdjacentHTML('beforeend','<button class="glass" id="gps" aria-label="A minha localização" aria-pressed="false">'+IC.loc+'</button>');$('gps').onclick=()=>{if(wid!=null&&follow)stopGps();else startGps()};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&wid!=null)lock()})}
 /* arranque */
 setSnap('half');
